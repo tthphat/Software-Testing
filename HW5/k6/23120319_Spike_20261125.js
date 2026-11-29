@@ -4,7 +4,7 @@
  * Student: TRƯƠNG THÀNH PHÁT - MSSV: 23120319
  * Email: 23120319@student.hcmus.edu.vn
  * Target SUT: EShop Backend API (https://github.com/ttbhanh/eshop-sut)
- * Scenario: Spike Testing (Tải xung đột / Đột biến tức thời 10 VUs -> 200 VUs)
+ * Scenario: Spike Testing (Tải xung đột / Đột biến tức thời 10 VUs -> 600 VUs)
  * 
  * End-to-End Workflow across all 3 Endpoint Groups:
  * 1. Auth-heavy: POST /api/login (JWT correlation & user session management)
@@ -69,8 +69,8 @@ const users = new SharedArray('eshop_users', function () {
 export const options = {
   stages: [
     { duration: '20s', target: 10 },   // Low baseline traffic (10 VUs)
-    { duration: '10s', target: 200 },  // Extreme sudden surge to 200 VUs in 10s
-    { duration: '30s', target: 200 },  // Maintain spike peak (Flash sale window)
+    { duration: '10s', target: 600 },  // Extreme sudden surge to 600 VUs in 10s
+    { duration: '30s', target: 600 },  // Maintain spike peak (Flash sale window)
     { duration: '10s', target: 10 },   // Rapid cliff drop back to 10 VUs
     { duration: '40s', target: 10 },   // System recovery observation period
     { duration: '10s', target: 0 },    // Ramp-down to 0

@@ -209,7 +209,7 @@ Theo đề bài `2026.HW05.Performance Testing_En.pdf`, bạn cần chuẩn bị
     * Chạy test đồng khung hình với Task Manager; chỉ vào thời điểm CPU/RAM tăng hoặc latency vọt do SQLite lock khi ghi đồng thời.
     * Xem **Report View 2: CLI Stdout & `results/stress_summary.txt`**; giải thích cách xử lý nếu kích hoạt 3-fail login lockout (reset `login_attempts = 0, locked_until = NULL`).
   * **[4:30 – 6:15] Kịch bản 3 — Spike Test (`23120319_Spike_20261125.js`) & Tổng kết Ngưỡng bền:**
-    * Giải thích kịch bản đột biến Flash Sale: 10 VUs -> vọt lên 200 VUs trong 10s -> giữ 30s -> hạ về 10 VUs theo dõi hồi phục.
+    * Giải thích kịch bản đột biến Flash Sale: 10 VUs -> vọt lên 600 VUs trong 10s -> giữ 30s -> hạ về 10 VUs theo dõi hồi phục.
     * Chạy test đồng khung hình với Task Manager để thấy hệ thống chịu xung lực và tự hồi phục thế nào.
     * Mở **Report View 3: Raw JSON Stream** (`results/spike_summary.json`).
     * *(Nếu Endurance Test 10–15 phút đã chạy riêng trước đó)*: Mở nhanh file `results/endurance_report.html` / `endurance_summary.json` đọc rõ các con số thực nghiệm: **Maximum Stable RPS** và **Memory Ceiling (MB)**.

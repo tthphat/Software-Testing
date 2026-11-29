@@ -56,11 +56,11 @@ Theo yêu cầu §6 của đề bài, cả 4 kịch bản đều chạy **cùng 
 
 ### Kịch bản 3: Spike Testing — [`23120319_Spike_20261125.js`](file:///d:/HCMUS/semester7/software-testing/Software-Testing/HW5/k6/23120319_Spike_20261125.js)
 
-* **Mục đích:** Mô phỏng **lưu lượng tăng đột biến tức thời** (ví dụ giờ vàng Flash Sale) từ 10 VUs vọt lên 200 VUs chỉ trong **10 giây**, giữ đỉnh 30 giây rồi tụt nhanh về 10 VUs để kiểm tra xem backend có bị sập (crash) hay tự hồi phục được độ trễ.
+* **Mục đích:** Mô phỏng **lưu lượng tăng đột biến tức thời** (ví dụ giờ vàng Flash Sale) từ 10 VUs vọt lên **600 VUs** chỉ trong **10 giây**, giữ đỉnh 30 giây rồi tụt nhanh về 10 VUs để kiểm tra xem backend có bị sập (crash) hay tự hồi phục được độ trễ.
 * **Cấu hình `stages` ([L70–L77](file:///d:/HCMUS/semester7/software-testing/Software-Testing/HW5/k6/23120319_Spike_20261125.js#L70-L77)):** Tổng thời gian **2 phút**:
   1. `20s` ở mức nền `10 VUs`.
-  2. `10s` tăng sốc lên `200 VUs` (Spike Surge).
-  3. `30s` giữ đỉnh `200 VUs`.
+  2. `10s` tăng sốc lên `600 VUs` (Spike Surge).
+  3. `30s` giữ đỉnh `600 VUs`.
   4. `10s` tụt nhanh về `10 VUs`.
   5. `40s` giữ ở `10 VUs` (quan sát thời gian hệ thống hồi phục).
   6. `10s` về `0 VUs`.
