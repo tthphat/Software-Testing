@@ -4,7 +4,7 @@
  * Student: TRƯƠNG THÀNH PHÁT - MSSV: 23120319
  * Email: 23120319@student.hcmus.edu.vn
  * Target SUT: EShop Backend API (https://github.com/ttbhanh/eshop-sut)
- * Scenario: Stress Testing (Tải áp lực tìm điểm gãy / Breaking Point - Up to 250 VUs)
+ * Scenario: Stress Testing (Tải áp lực tìm điểm gãy / Breaking Point - Up to 900 VUs)
  * 
  * End-to-End Workflow across all 3 Endpoint Groups:
  * 1. Auth-heavy: POST /api/login (JWT correlation & user session management)
@@ -68,14 +68,14 @@ const users = new SharedArray('eshop_users', function () {
 // ============================================================================
 export const options = {
   stages: [
-    { duration: '30s', target: 50 },   // Step 1: Baseline 50 VUs
-    { duration: '1m',  target: 50 },
-    { duration: '30s', target: 100 },  // Step 2: Scale to 100 VUs
+    { duration: '30s', target: 100 },  // Step 1: Baseline 100 VUs
     { duration: '1m',  target: 100 },
-    { duration: '30s', target: 180 },  // Step 3: High pressure 180 VUs
-    { duration: '1m',  target: 180 },
-    { duration: '30s', target: 250 },  // Step 4: Saturation test 250 VUs (Breaking point)
-    { duration: '1m',  target: 250 },
+    { duration: '30s', target: 300 },  // Step 2: Scale to 300 VUs
+    { duration: '1m',  target: 300 },
+    { duration: '30s', target: 600 },  // Step 3: High pressure 600 VUs
+    { duration: '1m',  target: 600 },
+    { duration: '30s', target: 900 },  // Step 4: Saturation test 900 VUs (Breaking point)
+    { duration: '1m',  target: 900 },
     { duration: '30s', target: 0 },    // Ramp-down to recovery
   ],
   thresholds: {
