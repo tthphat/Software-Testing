@@ -278,6 +278,36 @@ Theo đề bài `2026.HW05.Performance Testing_En.pdf`, bạn cần chuẩn bị
    node .agents\skills\k6-performance-testing\scripts\parse_k6_summary.mjs --json HW5\k6\results\endurance_summary.json
    ```
 
+#### 4. Giải Thích Các Trường Chỉ Số Trong Báo Cáo k6 (`load_report.html` & Terminal)
+
+1. **Các chỉ số thống kê (Cột dữ liệu):**
+   * `avg` (*Average*): Giá trị trung bình cộng của toàn bộ request (dễ bị kéo lệch nếu có vài request quá chậm).
+   * `min` / `max`: Thời gian phản hồi nhanh nhất và chậm nhất ghi nhận được.
+   * `med` (*Median / p50*): Trung vị — 50% số request nhanh hơn mức này, 50% chậm hơn.
+   * `p(90)` / `p(95)` / `p(99)`: Phân vị thứ 90, 95, 99 — ví dụ **`p(95) = 3.93 ms`** nghĩa là 95% người dùng được phục vụ dưới `3.93 ms`, chỉ 5% chậm hơn mức này (**chỉ số SLA quan trọng nhất**).
+
+2. **Nhóm chỉ số Thời gian phản hồi HTTP (Latency Metrics):**
+   * `http_req_duration`: **Tổng thời gian xử lý của 1 HTTP request** = `sending` + `waiting` + `receiving` (không tính thời gian chờ thiết lập TCP/TLS). Đây là chỉ số chính để đánh giá tốc độ API.
+     * *Trong báo cáo chia nhỏ theo tag:* `{ endpoint:login }`, `{ endpoint:search }`, `{ endpoint:product_detail }`, `{ endpoint:add_to_cart }`, `{ endpoint:checkout }` để biết API nào chậm nhất.
+     * `{ expected_response:true }`: Chỉ tính độ trễ của các request trả về HTTP 2xx/3xx hợp lệ.
+   * `http_req_waiting` (*TTFB — Time To First Byte*): Thời gian từ lúc gửi xong request tới khi nhận được byte đầu tiên từ server — **phản ánh trực tiếp tốc độ xử lý của Express + SQLite**.
+   * `http_req_sending` / `http_req_receiving`: Thời gian truyền dữ liệu lên server và tải dữ liệu phản hồi về client.
+   * `http_req_blocked` / `http_req_connecting` / `http_req_tls_handshaking`: Thời gian chờ lấy socket, bắt tay TCP và bắt tay TLS (gần như `0` trên localhost vì dùng HTTP và tái sử dụng kết nối Keep-Alive).
+
+3. **Nhóm chỉ số Lưu lượng, Lỗi & Vòng lặp (Throughput, Errors & VUs):**
+   * `http_reqs`: **Tổng số HTTP requests** đã gửi và **Thông lượng trung bình (RPS — req/s)**.
+   * `http_req_failed`: **Tỷ lệ request lỗi HTTP** (4xx, 5xx, timeout). Trong báo cáo k6: dấu `✓` là số request lỗi (`0`), dấu `✗` là số request thành công (`14,895`) — tỷ lệ lỗi `0.00%` là đạt chuẩn.
+   * `checks`: **Tỷ lệ các câu kiểm tra `check()` vượt qua** (status 200, có `token`, có `orderId`, đúng `id` sản phẩm...).
+   * `iterations` & `iteration_duration`: Tổng số **vòng lặp hành trình End-to-End** hoàn chỉnh (từ Search $\rightarrow$ Detail $\rightarrow$ Checkout $\rightarrow$ Orders) và tổng thời gian chạy hết 1 vòng (gồm cả `sleep` think-time).
+   * `vus` / `vus_max`: Số lượng người dùng ảo chạy đồng thời ở thời điểm cuối và tối đa trong bài test.
+   * `data_received` / `data_sent`: Tổng dung lượng băng thông nhận về và gửi đi (MB, kB/s).
+
+4. **Nhóm chỉ số Nghiệp vụ Tự định nghĩa (Custom Metrics của EShop):**
+   * `successful_orders_total`: Tổng số đơn hàng tạo thành công (`POST /api/checkout` trả về `orderId`).
+   * `checkout_success_rate`: Tỷ lệ thanh toán thành công trên tổng số lần thử (`100.00%` là không rơi đơn).
+   * `checkout_flow_duration_ms`: Tổng thời gian hoàn tất riêng cụm giao dịch `Cart -> Coupon -> Checkout -> My Orders` (gồm cả `sleep(0.5)` giữa các bước).
+   * `business_errors`: Bộ đếm số lỗi nghiệp vụ (login fail hoặc checkout fail; bằng `0` nên có thể không hiện khi không có lỗi).
+
 ---
 
 ### Giai đoạn 7: Soạn thảo Báo cáo Chính & Các Phụ lục AI Bắt buộc
