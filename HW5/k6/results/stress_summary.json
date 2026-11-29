@@ -1,0 +1,381 @@
+{
+  "metrics": {
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 1098.5430600000032,
+        "max": 2105.3611,
+        "avg": 75.228440145041,
+        "min": 0,
+        "med": 2.6926,
+        "p(90)": 206.01006000000064,
+        "p(95)": 490.3249
+      }
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 5995.797082449634,
+        "min": 3159.7564,
+        "med": 5796.19985,
+        "p(90)": 7602.149759999999,
+        "p(95)": 8838.961434999992,
+        "p(99)": 10342.912521999995,
+        "max": 12196.3396
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "avg": 0
+      }
+    },
+    "data_received": {
+      "contains": "data",
+      "values": {
+        "count": 176219371,
+        "rate": 446017.8194696806
+      },
+      "type": "counter"
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 206.0582800000002,
+        "p(95)": 490.3249,
+        "p(99)": 1098.5974600000004,
+        "max": 2105.3611,
+        "avg": 75.32641298330343,
+        "min": 0,
+        "med": 2.8811
+      }
+    },
+    "successful_orders_total": {
+      "values": {
+        "count": 28968,
+        "rate": 73.31909154526325
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_duration": {
+      "values": {
+        "min": 0,
+        "med": 2.8811,
+        "p(90)": 206.0582800000002,
+        "p(95)": 490.3249,
+        "p(99)": 1098.5974600000004,
+        "max": 2105.3611,
+        "avg": 75.32641298330343
+      },
+      "thresholds": {
+        "p(95)<2000": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 16.2176,
+        "avg": 0.002921994860024384
+      }
+    },
+    "vus": {
+      "values": {
+        "value": 2,
+        "min": 2,
+        "max": 900
+      },
+      "type": "gauge",
+      "contains": "default"
+    },
+    "checkout_success_rate": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 28968,
+        "fails": 0,
+        "rate": 1
+      }
+    },
+    "http_req_failed": {
+      "thresholds": {
+        "rate<0.10": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 174709
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 900,
+        "min": 900,
+        "max": 900
+      }
+    },
+    "checks": {
+      "values": {
+        "rate": 1,
+        "passes": 262512,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate>0.90": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default"
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 56334768,
+        "rate": 142585.40500459704
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.003482106817622448,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 8.7671
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 0,
+        "max": 1.5275,
+        "avg": 0.00258713804097099,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0,
+        "p(95)": 0
+      }
+    },
+    "http_req_receiving": {
+      "values": {
+        "max": 11.3482,
+        "avg": 0.09505084340245694,
+        "min": 0,
+        "med": 0,
+        "p(90)": 0.5136,
+        "p(95)": 0.6135600000000007,
+        "p(99)": 0.9964920000000014
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "checkout_flow_duration_ms": {
+      "type": "trend",
+      "contains": "default",
+      "values": {
+        "p(90)": 1942,
+        "p(95)": 3196,
+        "p(99)": 4062.3199999999924,
+        "max": 4635,
+        "avg": 1308.8528721347693,
+        "min": 1003,
+        "med": 1017
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 174709,
+        "rate": 442.1950139733981
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 28968,
+        "rate": 73.31909154526325
+      }
+    }
+  },
+  "setup_data": {
+    "products": [
+      {
+        "name": "iPhone 15 Pro Max",
+        "price": 30000000,
+        "category_id": 1,
+        "description": "Điện thoại cao cấp của Apple",
+        "id": 1,
+        "imageUrl": "https://placehold.co/300x300/png?text=iPhone+15"
+      },
+      {
+        "id": 2,
+        "imageUrl": "https://placehold.co/300x300/png?text=Samsung+S24",
+        "name": "Samsung Galaxy S24 Ultra",
+        "price": 28000000,
+        "category_id": 1,
+        "description": "Màn hình hiển thị xuất sắc, camera siêu zoom"
+      },
+      {
+        "category_id": 2,
+        "description": "Laptop chuyên nghiệp mạnh mẽ",
+        "id": 3,
+        "imageUrl": "https://placehold.co/300x300/png?text=Macbook+Pro",
+        "name": "MacBook Pro M3",
+        "price": 45000000
+      },
+      {
+        "description": "Chống ồn chủ động xuất sắc",
+        "id": 4,
+        "imageUrl": "https://placehold.co/300x300/png?text=AirPods+Pro",
+        "name": "Tai nghe AirPods Pro 2",
+        "price": 6000000,
+        "category_id": 3
+      },
+      {
+        "imageUrl": "https://placehold.co/300x300/png?text=Keychron+Q1",
+        "name": "Bàn phím cơ Keychron Q1",
+        "price": 4000000,
+        "category_id": 3,
+        "description": "Gõ cực sướng, thiết kế kim loại",
+        "id": 5
+      }
+    ]
+  },
+  "root_group": {
+    "checks": [
+      {
+        "fails": 0,
+        "name": "[Login] status 200",
+        "path": "::[Login] status 200",
+        "id": "e4cc57029fe1696c65a01b3815890119",
+        "passes": 900
+      },
+      {
+        "id": "558edda6e6af2c7b07a79c4823ab2896",
+        "passes": 900,
+        "fails": 0,
+        "name": "[Login] có JWT token",
+        "path": "::[Login] có JWT token"
+      },
+      {
+        "id": "31b23b83961cc2b118fe2710f9447179",
+        "passes": 28968,
+        "fails": 0,
+        "name": "[Search] status 200",
+        "path": "::[Search] status 200"
+      },
+      {
+        "passes": 28968,
+        "fails": 0,
+        "name": "[Search] kết quả là mảng",
+        "path": "::[Search] kết quả là mảng",
+        "id": "b4dc8e4d8ecee31d7e96ef2d8e8e0e62"
+      },
+      {
+        "path": "::[Detail] status 200",
+        "id": "7bf553fadb84ec621a7379e48911c041",
+        "passes": 28968,
+        "fails": 0,
+        "name": "[Detail] status 200"
+      },
+      {
+        "name": "[Detail] đúng ID sản phẩm",
+        "path": "::[Detail] đúng ID sản phẩm",
+        "id": "b2c3d29a82e0ee41f4ef55ce83940a97",
+        "passes": 28968,
+        "fails": 0
+      },
+      {
+        "fails": 0,
+        "name": "[Cart] status 200",
+        "path": "::[Cart] status 200",
+        "id": "aafd75c993c515017bc7ba4879a4cc28",
+        "passes": 28968
+      },
+      {
+        "name": "[Coupon] status 200",
+        "path": "::[Coupon] status 200",
+        "id": "805034331d4ad507b04cbb9a7a4ac87b",
+        "passes": 28968,
+        "fails": 0
+      },
+      {
+        "name": "[Checkout] status 200",
+        "path": "::[Checkout] status 200",
+        "id": "50baada319346be924f72ea293f8a065",
+        "passes": 28968,
+        "fails": 0
+      },
+      {
+        "name": "[Checkout] có orderId",
+        "path": "::[Checkout] có orderId",
+        "id": "f391acac63f7eb6e7ec9ef9a918fc302",
+        "passes": 28968,
+        "fails": 0
+      },
+      {
+        "id": "4b222b284ef427464008d9787d0b7e45",
+        "passes": 28968,
+        "fails": 0,
+        "name": "[Orders] status 200",
+        "path": "::[Orders] status 200"
+      }
+    ],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": []
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "p(90)",
+      "p(95)",
+      "p(99)",
+      "max"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "testRunDurationMs": 395094.9117,
+    "isStdOutTTY": true,
+    "isStdErrTTY": true
+  }
+}
