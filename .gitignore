@@ -2,3 +2,5 @@
 ./HW2/session-history.md
 HW4/23120319_HW04_AI_Automation_100/
 scratch/
+# Ignore large k6 per-request raw JSON logs (>50-500MB, exceeds GitHub limit)
+HW5/k6/results/*_raw.json
