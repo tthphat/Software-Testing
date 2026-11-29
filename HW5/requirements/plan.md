@@ -205,7 +205,7 @@ Theo đề bài `2026.HW05.Performance Testing_En.pdf`, bạn cần chuẩn bị
     * Chạy `k6 run 23120319_Load_20261125.js` song song Task Manager đang theo dõi `node.exe`.
     * Chỉ ra mức CPU/RAM ổn định khi chạy tải danh định. Mở **Report View 1: HTML Dashboard** (`results/load_report.html`) để phân tích chỉ số.
   * **[2:30 – 4:30] Kịch bản 2 — Stress Test (`23120319_Stress_20261125.js`):**
-    * Giải thích mục tiêu tìm điểm gãy (Breaking Point): tăng bậc thang 50 -> 100 -> 180 -> 250 VUs.
+    * Giải thích mục tiêu tìm điểm bão hòa / điểm gãy (Saturation / Breaking Point): tăng bậc thang 100 -> 300 -> 600 -> 900 VUs.
     * Chạy test đồng khung hình với Task Manager; chỉ vào thời điểm CPU/RAM tăng hoặc latency vọt do SQLite lock khi ghi đồng thời.
     * Xem **Report View 2: CLI Stdout & `results/stress_summary.txt`**; giải thích cách xử lý nếu kích hoạt 3-fail login lockout (reset `login_attempts = 0, locked_until = NULL`).
   * **[4:30 – 6:15] Kịch bản 3 — Spike Test (`23120319_Spike_20261125.js`) & Tổng kết Ngưỡng bền:**
@@ -240,15 +240,20 @@ Theo đề bài `2026.HW05.Performance Testing_En.pdf`, bạn cần chuẩn bị
    cd eshop-sut\backend
    node server.js
    ```
-2. **Kiểm tra Quality Gate tự động (`validate_k6_plan.mjs`):**
-   ```powershell
-   node .agents\skills\k6-performance-testing\scripts\validate_k6_plan.mjs --dir HW5\k6
-   ```
-3. **Seed 501 tài khoản từ `users.csv` qua API công khai (chạy 1 lần khi DB còn sạch, không sửa code SUT):**
+2. **Seed 1,001 tài khoản từ `users.csv` qua API công khai (chạy ngay sau khi bật/restart `node server.js`, vì mỗi lần restart backend tự reset DB về 2 user):**
    ```powershell
    node HW5\k6\seed_users.mjs
    ```
-4. **Chạy các kịch bản kiểm thử k6 (cần `cd` vào `HW5\k6` để nhận đúng `./users.csv`, `./bundle.js` và lưu vào `results/`):**
+3. **Kiểm tra Quality Gate tự động (`validate_k6_plan.mjs`):**
+   ```powershell
+   node .agents\skills\k6-performance-testing\scripts\validate_k6_plan.mjs --dir HW5\k6
+   ```
+4. **Giám sát & Xuất log CPU/RAM của Backend (Mở ở Terminal phụ, chạy song song lúc test):**
+   ```powershell
+   cd HW5\k6
+   .\monitor_server.ps1 load       # Hoặc: stress / spike / endurance
+   ```
+5. **Chạy các kịch bản kiểm thử k6 (cần `cd` vào `HW5\k6` để nhận đúng `./users.csv`, `./bundle.js` và lưu vào `results/`):**
    ```powershell
    cd HW5\k6
 
@@ -264,7 +269,7 @@ Theo đề bài `2026.HW05.Performance Testing_En.pdf`, bạn cần chuẩn bị
    # Endurance / Soak Test 10 phút (xuất endurance_report.html + endurance_summary.json + endurance_raw.json + stdout chuẩn k6)
    k6 run --out json=results/endurance_raw.json 23120319_Endurance_20261125.js
    ```
-5. **Trích xuất Ground Truth phục vụ Task 2 (`parse_k6_summary.mjs`):**
+6. **Trích xuất Ground Truth phục vụ Task 2 (`parse_k6_summary.mjs`):**
    ```powershell
    # Chạy từ thư mục gốc repo:
    node .agents\skills\k6-performance-testing\scripts\parse_k6_summary.mjs --json HW5\k6\results\load_summary.json
