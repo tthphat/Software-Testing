@@ -299,10 +299,10 @@ export default function (data) {
 // 7. REPORT OUTPUT HANDLER: CLI STDOUT TABLE (Report View 2) + JSON
 // ============================================================================
 export function handleSummary(data) {
-  const summaryStr = generateStressStdout(data);
+  const fullTxt = generateStressStdout(data) + '\n' + textSummary(data, { indent: ' ', enableColors: false });
   return {
     'results/stress_report.html': htmlReport(data),
-    'results/stress_summary.txt': summaryStr,
+    'results/stress_summary.txt': fullTxt,
     'results/stress_summary.json': JSON.stringify(data, null, 2),
     stdout: textSummary(data, { indent: ' ', enableColors: true }),
   };
@@ -321,7 +321,7 @@ function generateStressStdout(data) {
 
   return `
 ================================================================================
-STRESS TEST EXECUTION REPORT (CLI Aggregate View - Stepped Load up to 250 VUs)
+STRESS TEST EXECUTION REPORT (CLI Aggregate View - Stepped Load up to 900 VUs)
 Student: TRƯƠNG THÀNH PHÁT | MSSV: 23120319 | Email: 23120319@student.hcmus.edu.vn
 ================================================================================
 [METRICS SUMMARY]
