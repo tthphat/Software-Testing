@@ -4,3 +4,8 @@ HW4/23120319_HW04_AI_Automation_100/
 scratch/
 # Ignore large k6 per-request raw JSON logs (>50-500MB, exceeds GitHub limit)
 HW5/k6/results/*_raw.json
+
+# Ignore submission folder and zipped archives
+HW5/23120319_HW05_AI_Performance_100/
+HW5/23120319_HW05_AI_Performance_100.z01
+HW5/23120319_HW05_AI_Performance_100.zip
