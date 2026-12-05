@@ -1,0 +1,599 @@
+{
+  "feature": "FR-12_Admin_Access_Control",
+  "endpoint": "GET/POST/PUT/DELETE /api/admin/*",
+  "pool": "Pool C",
+  "cases_summary_note": "36 AI-generated + 5 Human-extended = 41 test cases",
+  "test_cases": [
+    {
+      "tc_id": "TC-FR12-01",
+      "title": "Admin: GET /api/admin/users succeeds with adminToken",
+      "category": "Domain",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "auth": "admin",
+      "expected_status": 200,
+      "forbid_keys": [
+        "password"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Authorized admin access to user list."
+    },
+    {
+      "tc_id": "TC-FR12-02",
+      "title": "Admin: GET /api/admin/orders succeeds with adminToken",
+      "category": "Domain",
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "auth": "admin",
+      "expected_status": 200,
+      "audit_label": "VALID",
+      "audit_reason": "Authorized admin access to all system orders."
+    },
+    {
+      "tc_id": "TC-FR12-03",
+      "title": "Admin: GET /api/admin/coupons succeeds with adminToken",
+      "category": "Domain",
+      "method": "GET",
+      "path": "/api/admin/coupons",
+      "auth": "admin",
+      "expected_status": 200,
+      "audit_label": "VALID",
+      "audit_reason": "Authorized admin access to coupons."
+    },
+    {
+      "tc_id": "TC-FR12-04",
+      "title": "Admin: POST /api/admin/products creates valid product",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/admin/products",
+      "auth": "admin",
+      "body": {
+        "name": "HW06 Test Product",
+        "price": 150000,
+        "description": "Valid product",
+        "category_id": 1
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "save_id_var": "productId",
+      "audit_label": "VALID",
+      "audit_reason": "Valid admin product creation."
+    },
+    {
+      "tc_id": "TC-FR12-05",
+      "title": "Admin: POST /api/admin/products with negative price rejected",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/admin/products",
+      "auth": "admin",
+      "body": {
+        "name": "Bad Price Product",
+        "price": -100,
+        "description": "Negative",
+        "category_id": 1
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Product price must be > 0."
+    },
+    {
+      "tc_id": "TC-FR12-06",
+      "title": "Admin: POST /api/admin/coupons creates valid coupon",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/admin/coupons",
+      "auth": "admin",
+      "body": {
+        "code": "HW06TEST",
+        "type": "percent",
+        "discount_value": 10,
+        "min_order_amount": 100000,
+        "expired_at": "2027-12-31",
+        "max_uses_per_user": 1
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Matches api_specification.md §6.4."
+    },
+    {
+      "tc_id": "TC-FR12-07",
+      "title": "Admin: POST /api/admin/import-products with valid JSON array",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/admin/import-products",
+      "auth": "admin",
+      "body": {
+        "products": [
+          {
+            "name": "Import P1",
+            "price": 50000,
+            "description": "D1",
+            "imageUrl": "",
+            "category_id": 1
+          }
+        ]
+      },
+      "expected_status": 200,
+      "audit_label": "VALID",
+      "audit_reason": "Matches api_specification.md §6.3."
+    },
+    {
+      "tc_id": "TC-FR12-08",
+      "title": "Admin: POST /api/admin/import-products with empty products array",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/admin/import-products",
+      "auth": "admin",
+      "body": {
+        "products": []
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Empty import batch should return 400."
+    },
+    {
+      "tc_id": "TC-FR12-09",
+      "title": "Admin: DELETE /api/admin/users/999999 non-existent ID",
+      "category": "Domain",
+      "method": "DELETE",
+      "path": "/api/admin/users/999999",
+      "auth": "admin",
+      "expected_status": 404,
+      "audit_label": "VALID",
+      "audit_reason": "Non-existent user deletion should return 404."
+    },
+    {
+      "tc_id": "TC-FR12-10",
+      "title": "Admin: AI hallucinated GET /api/admin/dashboard endpoint",
+      "category": "Domain",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "auth": "admin",
+      "expected_status": 200,
+      "audit_label": "INVALID",
+      "audit_reason": "AI generated GET /api/admin/dashboard which does not exist in api_specification.md §6; replaced with /api/admin/users."
+    },
+    {
+      "tc_id": "TC-FR12-11",
+      "title": "State: Admin updates valid order status pending -> confirmed",
+      "category": "State",
+      "method": "PUT",
+      "path": "/api/admin/orders/{{orderId}}/status",
+      "auth": "admin",
+      "body": {
+        "status": "confirmed"
+      },
+      "expected_status": 200,
+      "audit_label": "VALID",
+      "audit_reason": "Valid admin state transition."
+    },
+    {
+      "tc_id": "TC-FR12-12",
+      "title": "State: Admin deletes newly created product & verifies cleanup",
+      "category": "State",
+      "method": "DELETE",
+      "path": "/api/admin/products/{{productId}}",
+      "auth": "admin",
+      "expected_status": 200,
+      "audit_label": "VALID",
+      "audit_reason": "Valid admin product lifecycle deletion."
+    },
+    {
+      "tc_id": "TC-FR12-13",
+      "title": "State: Admin deletes already-deleted product again (404)",
+      "category": "State",
+      "method": "DELETE",
+      "path": "/api/admin/products/{{productId}}",
+      "auth": "admin",
+      "expected_status": 404,
+      "audit_label": "VALID",
+      "audit_reason": "Deleted resource must return 404 on second delete."
+    },
+    {
+      "tc_id": "TC-FR12-14",
+      "title": "State: Admin updates non-existent order 999999 status",
+      "category": "State",
+      "method": "PUT",
+      "path": "/api/admin/orders/999999/status",
+      "auth": "admin",
+      "body": {
+        "status": "confirmed"
+      },
+      "expected_status": 404,
+      "audit_label": "VALID",
+      "audit_reason": "Missing order ID must return 404."
+    },
+    {
+      "tc_id": "TC-FR12-15",
+      "title": "State: Admin self-deletion protection (DELETE /api/admin/users/1)",
+      "category": "State",
+      "method": "DELETE",
+      "path": "/api/admin/users/1",
+      "auth": "admin",
+      "expected_status": [
+        400,
+        403
+      ],
+      "audit_label": "INCOMPLETE",
+      "audit_reason": "AI missed self-deletion guard; admin should not delete own active account ID 1."
+    },
+    {
+      "tc_id": "TC-FR12-16",
+      "title": "State: Admin updates order with empty status string",
+      "category": "State",
+      "method": "PUT",
+      "path": "/api/admin/orders/{{orderId}}/status",
+      "auth": "admin",
+      "body": {
+        "status": ""
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Empty status must be rejected."
+    },
+    {
+      "tc_id": "TC-FR12-17",
+      "title": "SEC-03: Guest (no token) calls GET /api/admin/users (401)",
+      "category": "Security",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "auth": "none",
+      "expected_status": 401,
+      "audit_label": "VALID",
+      "audit_reason": "Unauthenticated request must be denied with 401."
+    },
+    {
+      "tc_id": "TC-FR12-18",
+      "title": "SEC-03 (Role Escalation): Regular User calls GET /api/admin/users (403)",
+      "category": "Security",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "auth": "user",
+      "expected_status": 403,
+      "audit_label": "VALID",
+      "audit_reason": "Critical RBAC check: regular user must receive 403 Forbidden."
+    },
+    {
+      "tc_id": "TC-FR12-19",
+      "title": "SEC-03 (Role Escalation): Regular User calls DELETE /api/admin/users/2 (403)",
+      "category": "Security",
+      "method": "DELETE",
+      "path": "/api/admin/users/2",
+      "auth": "user",
+      "expected_status": 403,
+      "audit_label": "VALID",
+      "audit_reason": "Regular user must not delete users."
+    },
+    {
+      "tc_id": "TC-FR12-20",
+      "title": "SEC-03 (Role Escalation): Regular User calls GET /api/admin/orders (403)",
+      "category": "Security",
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "auth": "user",
+      "expected_status": 403,
+      "audit_label": "VALID",
+      "audit_reason": "Regular user must not list all customers orders."
+    },
+    {
+      "tc_id": "TC-FR12-21",
+      "title": "SEC-03 (Role Escalation): Regular User calls PUT /api/admin/orders/1/status (403)",
+      "category": "Security",
+      "method": "PUT",
+      "path": "/api/admin/orders/1/status",
+      "auth": "user",
+      "body": {
+        "status": "delivered"
+      },
+      "expected_status": 403,
+      "audit_label": "VALID",
+      "audit_reason": "Regular user must not alter order status."
+    },
+    {
+      "tc_id": "TC-FR12-22",
+      "title": "SEC-03 (Role Escalation): Regular User calls POST /api/admin/products (403)",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/admin/products",
+      "auth": "user",
+      "body": {
+        "name": "Hack Prod",
+        "price": 1,
+        "description": "x",
+        "category_id": 1
+      },
+      "expected_status": 403,
+      "audit_label": "VALID",
+      "audit_reason": "Regular user must not create catalog products."
+    },
+    {
+      "tc_id": "TC-FR12-23",
+      "title": "SEC-03 (Role Escalation): Regular User calls DELETE /api/admin/products/1 (403)",
+      "category": "Security",
+      "method": "DELETE",
+      "path": "/api/admin/products/1",
+      "auth": "user",
+      "expected_status": 403,
+      "audit_label": "VALID",
+      "audit_reason": "Regular user must not delete catalog products."
+    },
+    {
+      "tc_id": "TC-FR12-24",
+      "title": "SEC-03 (Role Escalation): Regular User calls POST /api/admin/import-products (403)",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/admin/import-products",
+      "auth": "user",
+      "body": {
+        "products": [
+          {
+            "name": "Hack",
+            "price": 1,
+            "description": "",
+            "imageUrl": "",
+            "category_id": 1
+          }
+        ]
+      },
+      "expected_status": 403,
+      "audit_label": "VALID",
+      "audit_reason": "Regular user must not bulk-import products."
+    },
+    {
+      "tc_id": "TC-FR12-25",
+      "title": "SEC-03 (Role Escalation): Regular User calls GET /api/admin/coupons (403)",
+      "category": "Security",
+      "method": "GET",
+      "path": "/api/admin/coupons",
+      "auth": "user",
+      "expected_status": 403,
+      "audit_label": "VALID",
+      "audit_reason": "Regular user must not view admin coupons."
+    },
+    {
+      "tc_id": "TC-FR12-26",
+      "title": "SEC-03 (Role Escalation): Regular User calls POST /api/admin/coupons (403)",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/admin/coupons",
+      "auth": "user",
+      "body": {
+        "code": "FREE100",
+        "type": "percent",
+        "discount_value": 100,
+        "min_order_amount": 0,
+        "expired_at": "2027-12-31",
+        "max_uses_per_user": 99
+      },
+      "expected_status": 403,
+      "audit_label": "VALID",
+      "audit_reason": "Regular user must not create 100% off coupons."
+    },
+    {
+      "tc_id": "TC-FR12-27",
+      "title": "SEC-03 (Role Escalation): Regular User calls DELETE /api/admin/coupons/1 (403)",
+      "category": "Security",
+      "method": "DELETE",
+      "path": "/api/admin/coupons/1",
+      "auth": "user",
+      "expected_status": 403,
+      "audit_label": "VALID",
+      "audit_reason": "Regular user must not delete coupons."
+    },
+    {
+      "tc_id": "TC-FR12-28",
+      "title": "SEC-03: Forged / tampered JWT token on GET /api/admin/users",
+      "category": "Security",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "auth": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIn0.fakesig",
+      "expected_status": [
+        401,
+        403
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "JWT signature verification must reject forged admin claims."
+    },
+    {
+      "tc_id": "TC-FR12-29",
+      "title": "SEC-04: Sensitive Data Exposure — Admin users list must NOT include passwords",
+      "category": "Security",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "auth": "admin",
+      "expected_status": 200,
+      "forbid_keys": [
+        "password"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Passwords must never be returned even to admin."
+    },
+    {
+      "tc_id": "TC-FR12-30",
+      "title": "SEC-01: SQL Injection in DELETE /api/admin/users/1 OR 1=1",
+      "category": "Security",
+      "method": "DELETE",
+      "path": "/api/admin/users/1%20OR%201=1",
+      "auth": "admin",
+      "expected_status": [
+        400,
+        404
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Path parameter SQLi must not delete all users."
+    },
+    {
+      "tc_id": "TC-FR12-31",
+      "title": "SEC-03: Guest calls GET /api/admin/orders without token (401)",
+      "category": "Security",
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "auth": "none",
+      "expected_status": 401,
+      "audit_label": "VALID",
+      "audit_reason": "Missing token must return 401."
+    },
+    {
+      "tc_id": "TC-FR12-32",
+      "title": "Schema: GET /api/admin/users items contain id, name, email, role",
+      "category": "Schema",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "auth": "admin",
+      "expected_status": 200,
+      "expected_keys": [
+        "id",
+        "name",
+        "email",
+        "role"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Validates user object schema in admin list."
+    },
+    {
+      "tc_id": "TC-FR12-33",
+      "title": "Schema: GET /api/admin/orders items contain id, user_id, total_amount, status",
+      "category": "Schema",
+      "method": "GET",
+      "path": "/api/admin/orders",
+      "auth": "admin",
+      "expected_status": 200,
+      "expected_keys": [
+        "id",
+        "user_id",
+        "total_amount",
+        "status"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Validates order object schema in admin list."
+    },
+    {
+      "tc_id": "TC-FR12-34",
+      "title": "Schema: 403 Forbidden response contains error message key",
+      "category": "Schema",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "auth": "user",
+      "expected_status": 403,
+      "expected_keys": [
+        "error"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Checks consistent JSON error schema on RBAC denial."
+    },
+    {
+      "tc_id": "TC-FR12-35",
+      "title": "Schema: Wrong HTTP method POST /api/admin/users rejected",
+      "category": "Schema",
+      "method": "POST",
+      "path": "/api/admin/users",
+      "auth": "admin",
+      "expected_status": [
+        404,
+        405
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Only GET and DELETE exist on /api/admin/users."
+    },
+    {
+      "tc_id": "TC-FR12-36",
+      "title": "Schema: Admin coupons response contains code, type, discount_value",
+      "category": "Schema",
+      "method": "GET",
+      "path": "/api/admin/coupons",
+      "auth": "admin",
+      "expected_status": 200,
+      "expected_keys": [
+        "code",
+        "type",
+        "discount_value"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Validates coupon schema."
+    },
+    {
+      "tc_id": "TC-FR12-EXT-01",
+      "title": "[Extended] JWT alg=none unsigned token attack on GET /api/admin/users",
+      "category": "Security",
+      "source": "human_extended",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "auth": "Bearer eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJpZCI6MSwicm9sZSI6ImFkbWluIn0.",
+      "expected_status": [
+        401,
+        403
+      ],
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: AI only tested random invalid string, missed classic JWT alg:none attack."
+    },
+    {
+      "tc_id": "TC-FR12-EXT-02",
+      "title": "[Extended] Regular User calls POST /api/admin/categories (403)",
+      "category": "Security",
+      "source": "human_extended",
+      "method": "POST",
+      "path": "/api/admin/categories",
+      "auth": "user",
+      "body": {
+        "name": "Unauthorized Cat"
+      },
+      "expected_status": 403,
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: AI missed /api/admin/categories RBAC check."
+    },
+    {
+      "tc_id": "TC-FR12-EXT-03",
+      "title": "[Extended] Regular User calls PUT /api/admin/products/1 (403)",
+      "category": "Security",
+      "source": "human_extended",
+      "method": "PUT",
+      "path": "/api/admin/products/1",
+      "auth": "user",
+      "body": {
+        "name": "Hacked Name",
+        "price": 1
+      },
+      "expected_status": 403,
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: AI tested POST and DELETE products for user, missed PUT update."
+    },
+    {
+      "tc_id": "TC-FR12-EXT-04",
+      "title": "[Extended] Missing Bearer prefix in Authorization header (raw token only)",
+      "category": "Security",
+      "source": "human_extended",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "auth": "{{adminToken}}",
+      "expected_status": 401,
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: Verifies auth middleware strictly enforces Bearer scheme."
+    },
+    {
+      "tc_id": "TC-FR12-EXT-05",
+      "title": "[Extended] Case-variation / trailing slash RBAC bypass GET /api/admin/users/",
+      "category": "Security",
+      "source": "human_extended",
+      "method": "GET",
+      "path": "/api/admin/users/",
+      "auth": "user",
+      "expected_status": 403,
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: Ensures Express trailing-slash routing does not bypass RBAC middleware."
+    }
+  ]
+}

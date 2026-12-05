@@ -1,0 +1,789 @@
+{
+  "feature": "FR-01_Account_Registration",
+  "endpoint": "POST /api/register",
+  "pool": "Pool A",
+  "cases_summary_note": "36 AI-generated + 5 Human-extended = 41 test cases",
+  "test_cases": [
+    {
+      "tc_id": "TC-FR01-01",
+      "title": "Register valid new user (happy path)",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Nguyen Van A",
+        "email": "hw06_user_01@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": 200,
+      "expected_keys": [
+        "message",
+        "id"
+      ],
+      "forbid_keys": [
+        "password"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Matches api_specification.md §1.1 (200 OK with message & id)."
+    },
+    {
+      "tc_id": "TC-FR01-02",
+      "title": "Register second valid user (for IDOR/User2 setup)",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Tran Thi B",
+        "email": "hw06_user_02@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": 200,
+      "expected_keys": [
+        "message",
+        "id"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Valid equivalence class; also provisions User2 for FR-08 IDOR tests."
+    },
+    {
+      "tc_id": "TC-FR01-03",
+      "title": "Name is empty string",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "",
+        "email": "hw06_empty_name@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Invalid EP for required name field."
+    },
+    {
+      "tc_id": "TC-FR01-04",
+      "title": "Name is whitespace only",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "   ",
+        "email": "hw06_ws_name@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Invalid EP: whitespace-only name should be rejected."
+    },
+    {
+      "tc_id": "TC-FR01-05",
+      "title": "Name missing from JSON body",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "email": "hw06_no_name@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Missing mandatory field name."
+    },
+    {
+      "tc_id": "TC-FR01-06",
+      "title": "Name BVA: 1 character",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "A",
+        "email": "hw06_bva_name1@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        200,
+        400
+      ],
+      "audit_label": "INCOMPLETE",
+      "audit_reason": "AI assumed min length=2 without spec basis; updated expected status to accept 200 or 400."
+    },
+    {
+      "tc_id": "TC-FR01-07",
+      "title": "Name BVA: 255 characters",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "email": "hw06_bva_name255@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        200,
+        400
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Upper boundary test for name string length."
+    },
+    {
+      "tc_id": "TC-FR01-08",
+      "title": "Email missing @ symbol",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "User Test",
+        "email": "invalidemail.com",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Invalid email format EP."
+    },
+    {
+      "tc_id": "TC-FR01-09",
+      "title": "Email missing domain extension",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "User Test",
+        "email": "user@localhost",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Invalid email domain EP."
+    },
+    {
+      "tc_id": "TC-FR01-10",
+      "title": "Email is empty string",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "User Test",
+        "email": "",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Empty email should return 400."
+    },
+    {
+      "tc_id": "TC-FR01-11",
+      "title": "Email missing from body",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "User Test",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Missing required email field."
+    },
+    {
+      "tc_id": "TC-FR01-12",
+      "title": "Duplicate email registration (existing admin@eshop.com)",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Dup User",
+        "email": "admin@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        409
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Duplicate email must be rejected with 400/409."
+    },
+    {
+      "tc_id": "TC-FR01-13",
+      "title": "Password too short (5 chars, below 6/8 BVA)",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Short Pass",
+        "email": "hw06_shortpw@eshop.com",
+        "password": "Ab1!"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Below minimum password length."
+    },
+    {
+      "tc_id": "TC-FR01-14",
+      "title": "Password empty string",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Empty Pass",
+        "email": "hw06_emptypw@eshop.com",
+        "password": ""
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Empty password must be rejected."
+    },
+    {
+      "tc_id": "TC-FR01-15",
+      "title": "Password missing from body",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "No Pass",
+        "email": "hw06_nopw@eshop.com"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Missing mandatory password field."
+    },
+    {
+      "tc_id": "TC-FR01-16",
+      "title": "Password missing uppercase and special char (weak)",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Weak Pass",
+        "email": "hw06_weakpw@eshop.com",
+        "password": "password123"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Weak password complexity check."
+    },
+    {
+      "tc_id": "TC-FR01-17",
+      "title": "Password BVA: 128 characters long",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Long Pass",
+        "email": "hw06_longpw@eshop.com",
+        "password": "Aa1!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "expected_status": [
+        200,
+        400
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Upper boundary test for password length."
+    },
+    {
+      "tc_id": "TC-FR01-18",
+      "title": "AI hallucinated confirmPassword field check",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Test Spec",
+        "email": "hw06_confpw@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": 200,
+      "audit_label": "INVALID",
+      "audit_reason": "AI initially added confirmPassword mismatch expecting 400; api_specification.md §1.1 has NO confirmPassword field. Corrected to valid spec body."
+    },
+    {
+      "tc_id": "TC-FR01-19",
+      "title": "SEC-01: SQL Injection in email field (OR 1=1)",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "SQLi User",
+        "email": "' OR '1'='1",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "SQLi payload in email must fail validation (400)."
+    },
+    {
+      "tc_id": "TC-FR01-20",
+      "title": "SEC-01: SQL Injection DROP TABLE in name field",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "'; DROP TABLE users;--",
+        "email": "hw06_sqli_name@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        200,
+        400
+      ],
+      "audit_label": "INCOMPLETE",
+      "audit_reason": "AI expected 400; parameterized queries may accept string safely with 200 without executing SQL."
+    },
+    {
+      "tc_id": "TC-FR01-21",
+      "title": "SEC-02: Stored XSS payload in name field",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "<script>alert(1)</script>",
+        "email": "hw06_xss_name@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "HTML/script tags in name should be sanitized or rejected."
+    },
+    {
+      "tc_id": "TC-FR01-22",
+      "title": "SEC-03: Mass Assignment / Role Escalation (inject role: admin)",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Hacker",
+        "email": "hw06_role_esc@eshop.com",
+        "password": "Password123!",
+        "role": "admin"
+      },
+      "expected_status": [
+        200,
+        400,
+        403
+      ],
+      "forbid_keys": [
+        "password"
+      ],
+      "audit_label": "INCOMPLETE",
+      "audit_reason": "AI only checked status 403; even if 200 is returned, role must NOT become admin (verified in Extended TC)."
+    },
+    {
+      "tc_id": "TC-FR01-23",
+      "title": "SEC-04: Sensitive Data Exposure (response must not return password)",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "NoLeak",
+        "email": "hw06_noleak@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": 200,
+      "forbid_keys": [
+        "password",
+        "password_hash"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Ensures password is never echoed back in registration response."
+    },
+    {
+      "tc_id": "TC-FR01-24",
+      "title": "SEC-05: Type Confusion (email as JSON array)",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "TypeConf",
+        "email": [
+          "a@b.com"
+        ],
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Non-string email type must not cause 500 Internal Server Error."
+    },
+    {
+      "tc_id": "TC-FR01-25",
+      "title": "SEC-05: Type Confusion (password as integer)",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "TypeConf2",
+        "email": "hw06_typepw@eshop.com",
+        "password": 12345678
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Numeric password type must be rejected cleanly with 400."
+    },
+    {
+      "tc_id": "TC-FR01-26",
+      "title": "SEC-06: Null byte injection in email",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "NullByte",
+        "email": "hw06_null\u0000@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Null byte must be rejected."
+    },
+    {
+      "tc_id": "TC-FR01-27",
+      "title": "SEC-07: Empty JSON object body {}",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {},
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Empty payload must return 400, not 500."
+    },
+    {
+      "tc_id": "TC-FR01-28",
+      "title": "SEC-07: Malformed JSON body",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": "{\"name\": \"Broken\", \"email\": ",
+      "expected_status": 400,
+      "audit_label": "VALID",
+      "audit_reason": "Express body-parser should return 400 Bad Request."
+    },
+    {
+      "tc_id": "TC-FR01-29",
+      "title": "SEC-01: SQLi UNION SELECT in email",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "UnionSQLi",
+        "email": "a@b.com UNION SELECT 1,2,3--",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Invalid email with SQLi UNION clause."
+    },
+    {
+      "tc_id": "TC-FR01-30",
+      "title": "SEC-03: Prototype pollution key __proto__ in body",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": "{\"name\":\"Proto\",\"email\":\"hw06_proto@eshop.com\",\"password\":\"Password123!\",\"__proto__\":{\"role\":\"admin\"}}",
+      "expected_status": [
+        200,
+        400
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Ensures server does not crash or pollute Object.prototype."
+    },
+    {
+      "tc_id": "TC-FR01-31",
+      "title": "Schema: Success response status is 200 OK (not 201)",
+      "category": "Schema",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Schema User",
+        "email": "hw06_schema_01@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": 200,
+      "expected_keys": [
+        "message",
+        "id"
+      ],
+      "audit_label": "INVALID",
+      "audit_reason": "AI expected HTTP 201 Created; api_specification.md §1.1 explicitly specifies 200 OK. Corrected expected_status to 200."
+    },
+    {
+      "tc_id": "TC-FR01-32",
+      "title": "Schema: Response contains message (string) and id (number)",
+      "category": "Schema",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Schema User 2",
+        "email": "hw06_schema_02@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": 200,
+      "expected_keys": [
+        "message",
+        "id"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Matches exact keys in api_specification.md §1.1."
+    },
+    {
+      "tc_id": "TC-FR01-33",
+      "title": "Schema: Error response on missing fields contains error key",
+      "category": "Schema",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "",
+        "email": "",
+        "password": ""
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "expected_keys": [
+        "error"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Standard Express error JSON shape."
+    },
+    {
+      "tc_id": "TC-FR01-34",
+      "title": "Schema: Wrong HTTP Method GET /api/register rejected",
+      "category": "Schema",
+      "method": "GET",
+      "path": "/api/register",
+      "auth": "none",
+      "expected_status": [
+        404,
+        405
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Only POST is defined for /api/register."
+    },
+    {
+      "tc_id": "TC-FR01-35",
+      "title": "Schema: Extra unknown fields ignored safely",
+      "category": "Schema",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Extra Field",
+        "email": "hw06_extra@eshop.com",
+        "password": "Password123!",
+        "unknown_field": "abc"
+      },
+      "expected_status": [
+        200,
+        400
+      ],
+      "expected_keys": [
+        "message",
+        "id"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Checks strict vs permissive JSON body handling."
+    },
+    {
+      "tc_id": "TC-FR01-36",
+      "title": "Schema: Unicode Vietnamese name UTF-8 encoding preserved",
+      "category": "Schema",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Trương Thành Phát",
+        "email": "hw06_utf8@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": 200,
+      "expected_keys": [
+        "message",
+        "id"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Verifies UTF-8 Vietnamese character handling."
+    },
+    {
+      "tc_id": "TC-FR01-EXT-01",
+      "title": "[Extended] Duplicate email with different case (ADMIN@ESHOP.COM)",
+      "category": "Security",
+      "source": "human_extended",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Case Dup",
+        "email": "ADMIN@ESHOP.COM",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        409
+      ],
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: AI only tested exact-case duplicate email; SQLite default comparison is case-sensitive, risking duplicate accounts by case."
+    },
+    {
+      "tc_id": "TC-FR01-EXT-02",
+      "title": "[Extended] Email with leading/trailing spaces (test@eshop.com )",
+      "category": "Domain",
+      "source": "human_extended",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Trim Email",
+        "email": "  test@eshop.com  ",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        409
+      ],
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: AI missed untrimmed email bypass for duplicate check."
+    },
+    {
+      "tc_id": "TC-FR01-EXT-03",
+      "title": "[Extended] Verify registered role-escalation user cannot access Admin API",
+      "category": "Security",
+      "source": "human_extended",
+      "method": "POST",
+      "path": "/api/login",
+      "auth": "none",
+      "body": {
+        "email": "hw06_role_esc@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": 200,
+      "expected_keys": [
+        "token"
+      ],
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: Cross-checks whether role:admin from TC-FR01-22 was persisted."
+    },
+    {
+      "tc_id": "TC-FR01-EXT-04",
+      "title": "[Extended] Overly long payload DOS test (10KB name)",
+      "category": "Security",
+      "source": "human_extended",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+        "email": "hw06_dos@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        413
+      ],
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: AI only tested BVA 255 chars, missed 10KB payload boundary."
+    },
+    {
+      "tc_id": "TC-FR01-EXT-05",
+      "title": "[Extended] Register duplicate of newly created hw06_user_01@eshop.com",
+      "category": "Domain",
+      "source": "human_extended",
+      "method": "POST",
+      "path": "/api/register",
+      "auth": "none",
+      "body": {
+        "name": "Dup Dynamic",
+        "email": "hw06_user_01@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": [
+        400,
+        409
+      ],
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: Verifies duplicate email rejection on dynamically registered user (catches missing UNIQUE constraint bug)."
+    }
+  ]
+}
