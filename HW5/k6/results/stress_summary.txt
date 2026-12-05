@@ -1,0 +1,54 @@
+================================================================================
+STRESS TEST EXECUTION REPORT (CLI Aggregate View - Stepped Load up to 900 VUs)
+Student: TRƯƠNG THÀNH PHÁT | MSSV: 23120319 | Email: 23120319@student.hcmus.edu.vn
+================================================================================
+[METRICS SUMMARY]
+  - Total HTTP Requests:     174709
+  - Throughput (RPS):        442.2 req/s
+  - HTTP Failure Rate:       0.00%
+  - Latency Avg / Med:       75.33 ms / 2.88 ms
+  - Latency P90 / P95 / P99: 206.06 ms / 490.32 ms / 1098.60 ms
+  - Latency Max:             2105.36 ms
+
+[BREAKING POINT / SATURATION ANALYSIS]
+  - Target SUT Architecture: Single-process Node.js + synchronous SQLite file
+  - Observed Bottleneck: CPU single-thread saturation (~8% on 12 cores) + SQLite write serialization at 600-900 VUs
+  - Resource Monitor Status: Peak CPU = 8% | Peak RAM = 150.69 MB (stress_hardware_metrics.csv)
+================================================================================
+
+[FULL K6 METRICS BREAKDOWN (Extracted from stress_summary.json)]
+
+  CHECKS:
+    ✓ [Login] status 200          : passes=900 fails=0
+    ✓ [Login] có JWT token        : passes=900 fails=0
+    ✓ [Search] status 200         : passes=28968 fails=0
+    ✓ [Search] kết quả là mảng    : passes=28968 fails=0
+    ✓ [Detail] status 200         : passes=28968 fails=0
+    ✓ [Detail] đúng ID sản phẩm   : passes=28968 fails=0
+    ✓ [Cart] status 200           : passes=28968 fails=0
+    ✓ [Coupon] status 200         : passes=28968 fails=0
+    ✓ [Checkout] status 200       : passes=28968 fails=0
+    ✓ [Checkout] có orderId       : passes=28968 fails=0
+    ✓ [Orders] status 200         : passes=28968 fails=0
+
+  METRICS:
+    checkout_flow_duration_ms                 : avg=1308.85ms min=1003.00ms med=1017.00ms p(90)=1942.00ms p(95)=3196.00ms p(99)=4062.32ms max=4635.00ms
+    checkout_success_rate                     : 100.00% (passes=28968, fails=0)
+    checks                                    : 100.00% (passes=262512, fails=0)
+    data_received                             : 176219371 (446017.82/s)
+    data_sent                                 : 56334768 (142585.41/s)
+    http_req_blocked                          : avg=0.00ms min=0.00ms med=0.00ms p(90)=0.00ms p(95)=0.00ms p(99)=0.00ms max=8.77ms
+    http_req_connecting                       : avg=0.00ms min=0.00ms med=0.00ms p(90)=0.00ms p(95)=0.00ms p(99)=0.00ms max=1.53ms
+    http_req_duration                         : avg=75.33ms min=0.00ms med=2.88ms p(90)=206.06ms p(95)=490.32ms p(99)=1098.60ms max=2105.36ms
+    http_req_duration{expected_response:true} : avg=75.33ms min=0.00ms med=2.88ms p(90)=206.06ms p(95)=490.32ms p(99)=1098.60ms max=2105.36ms
+    http_req_failed                           : 0.00% (passes=0, fails=174709)
+    http_req_receiving                        : avg=0.10ms min=0.00ms med=0.00ms p(90)=0.51ms p(95)=0.61ms p(99)=1.00ms max=11.35ms
+    http_req_sending                          : avg=0.00ms min=0.00ms med=0.00ms p(90)=0.00ms p(95)=0.00ms p(99)=0.00ms max=16.22ms
+    http_req_tls_handshaking                  : avg=0.00ms min=0.00ms med=0.00ms p(90)=0.00ms p(95)=0.00ms p(99)=0.00ms max=0.00ms
+    http_req_waiting                          : avg=75.23ms min=0.00ms med=2.69ms p(90)=206.01ms p(95)=490.32ms p(99)=1098.54ms max=2105.36ms
+    http_reqs                                 : 174709 (442.20/s)
+    iteration_duration                        : avg=5995.80ms min=3159.76ms med=5796.20ms p(90)=7602.15ms p(95)=8838.96ms p(99)=10342.91ms max=12196.34ms
+    iterations                                : 28968 (73.32/s)
+    successful_orders_total                   : 28968 (73.32/s)
+    vus                                       : 2 (min=2, max=900)
+    vus_max                                   : 900 (min=900, max=900)

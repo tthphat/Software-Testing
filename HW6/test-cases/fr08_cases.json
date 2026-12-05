@@ -1,0 +1,687 @@
+{
+  "feature": "FR-08_Checkout_and_Order_States",
+  "endpoint": "POST /api/checkout (+ FR-10 /api/orders/:id)",
+  "pool": "Pool B",
+  "cases_summary_note": "36 AI-generated + 5 Human-extended = 41 test cases",
+  "test_cases": [
+    {
+      "tc_id": "TC-FR08-01",
+      "title": "Setup: Login User 1 (test@eshop.com) & capture userToken",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/login",
+      "auth": "none",
+      "body": {
+        "email": "test@eshop.com",
+        "password": "Test1234!"
+      },
+      "expected_status": 200,
+      "expected_keys": [
+        "token"
+      ],
+      "save_token_var": "userToken",
+      "audit_label": "VALID",
+      "audit_reason": "Pre-condition login to obtain User 1 JWT."
+    },
+    {
+      "tc_id": "TC-FR08-02",
+      "title": "Setup: Login User 2 (hw06_user_02@eshop.com) & capture user2Token",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/login",
+      "auth": "none",
+      "body": {
+        "email": "hw06_user_02@eshop.com",
+        "password": "Password123!"
+      },
+      "expected_status": 200,
+      "expected_keys": [
+        "token"
+      ],
+      "save_token_var": "user2Token",
+      "audit_label": "VALID",
+      "audit_reason": "Pre-condition login for IDOR User 2."
+    },
+    {
+      "tc_id": "TC-FR08-03",
+      "title": "Setup: Login Admin (admin@eshop.com) & capture adminToken",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/login",
+      "auth": "none",
+      "body": {
+        "email": "admin@eshop.com",
+        "password": "Admin123!"
+      },
+      "expected_status": 200,
+      "expected_keys": [
+        "token"
+      ],
+      "save_token_var": "adminToken",
+      "audit_label": "VALID",
+      "audit_reason": "Pre-condition login for Admin state transitions."
+    },
+    {
+      "tc_id": "TC-FR08-04",
+      "title": "Setup: Add product ID 1 to User 1 cart before checkout",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/cart",
+      "auth": "user",
+      "body": {
+        "product_id": 1,
+        "quantity": 2
+      },
+      "expected_status": 200,
+      "audit_label": "VALID",
+      "audit_reason": "Populates cart for valid checkout."
+    },
+    {
+      "tc_id": "TC-FR08-05",
+      "title": "Checkout valid order (happy path) & capture orderId",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "total_amount": 200000,
+        "shipping_address": "123 Le Loi, Q1, TP.HCM"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "expected_keys": [
+        "message"
+      ],
+      "save_id_var": "orderId",
+      "audit_label": "VALID",
+      "audit_reason": "Matches api_specification.md §4.3."
+    },
+    {
+      "tc_id": "TC-FR08-06",
+      "title": "Checkout with total_amount = 0 (BVA zero)",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "total_amount": 0,
+        "shipping_address": "123 Le Loi, TP.HCM"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Zero order amount should be rejected."
+    },
+    {
+      "tc_id": "TC-FR08-07",
+      "title": "Checkout with negative total_amount = -50000",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "total_amount": -50000,
+        "shipping_address": "123 Le Loi, TP.HCM"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Negative total_amount violates business domain."
+    },
+    {
+      "tc_id": "TC-FR08-08",
+      "title": "Checkout with empty shipping_address",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "total_amount": 200000,
+        "shipping_address": ""
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Shipping address is mandatory."
+    },
+    {
+      "tc_id": "TC-FR08-09",
+      "title": "Checkout missing shipping_address key",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "total_amount": 200000
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Missing mandatory field."
+    },
+    {
+      "tc_id": "TC-FR08-10",
+      "title": "Checkout missing total_amount key",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "shipping_address": "123 Le Loi, TP.HCM"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Missing mandatory total_amount."
+    },
+    {
+      "tc_id": "TC-FR08-11",
+      "title": "Checkout with string total_amount (\"abc\")",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "total_amount": "abc",
+        "shipping_address": "123 Le Loi, TP.HCM"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Invalid data type for numeric total_amount."
+    },
+    {
+      "tc_id": "TC-FR08-12",
+      "title": "AI hallucinated items[] array in POST /api/checkout",
+      "category": "Domain",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "total_amount": 100000,
+        "shipping_address": "456 Nguyen Hue, TP.HCM"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "audit_label": "INVALID",
+      "audit_reason": "AI invented items:[{product_id, qty}] in checkout body; api_specification.md §4.3 only takes total_amount and shipping_address. Fixed body."
+    },
+    {
+      "tc_id": "TC-FR08-13",
+      "title": "State: Newly created order starts in pending state",
+      "category": "State",
+      "method": "GET",
+      "path": "/api/orders/{{orderId}}",
+      "auth": "user",
+      "expected_status": 200,
+      "expected_keys": [
+        "id",
+        "status"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Verifies initial FR-10 state is pending."
+    },
+    {
+      "tc_id": "TC-FR08-14",
+      "title": "State: Valid transition pending -> confirmed (Admin)",
+      "category": "State",
+      "method": "PUT",
+      "path": "/api/admin/orders/{{orderId}}/status",
+      "auth": "admin",
+      "body": {
+        "status": "confirmed"
+      },
+      "expected_status": 200,
+      "audit_label": "VALID",
+      "audit_reason": "Valid FR-10 forward transition."
+    },
+    {
+      "tc_id": "TC-FR08-15",
+      "title": "State: Valid transition confirmed -> shipping (Admin)",
+      "category": "State",
+      "method": "PUT",
+      "path": "/api/admin/orders/{{orderId}}/status",
+      "auth": "admin",
+      "body": {
+        "status": "shipping"
+      },
+      "expected_status": 200,
+      "audit_label": "VALID",
+      "audit_reason": "Valid FR-10 forward transition."
+    },
+    {
+      "tc_id": "TC-FR08-16",
+      "title": "State: Illegal cancel while order is shipping (FR-10 rule)",
+      "category": "State",
+      "method": "PUT",
+      "path": "/api/orders/{{orderId}}/cancel",
+      "auth": "user",
+      "expected_status": [
+        400,
+        409
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Spec §4.6 states cancel is only allowed before shipping."
+    },
+    {
+      "tc_id": "TC-FR08-17",
+      "title": "State: Valid transition shipping -> delivered (Admin)",
+      "category": "State",
+      "method": "PUT",
+      "path": "/api/admin/orders/{{orderId}}/status",
+      "auth": "admin",
+      "body": {
+        "status": "delivered"
+      },
+      "expected_status": 200,
+      "audit_label": "VALID",
+      "audit_reason": "Valid final FR-10 transition."
+    },
+    {
+      "tc_id": "TC-FR08-18",
+      "title": "State: Illegal cancel after order is delivered",
+      "category": "State",
+      "method": "PUT",
+      "path": "/api/orders/{{orderId}}/cancel",
+      "auth": "user",
+      "expected_status": [
+        400,
+        409
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Delivered order cannot be canceled."
+    },
+    {
+      "tc_id": "TC-FR08-19",
+      "title": "State: Illegal backward transition delivered -> pending",
+      "category": "State",
+      "method": "PUT",
+      "path": "/api/admin/orders/{{orderId}}/status",
+      "auth": "admin",
+      "body": {
+        "status": "pending"
+      },
+      "expected_status": [
+        400,
+        409
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Delivered is terminal state."
+    },
+    {
+      "tc_id": "TC-FR08-20",
+      "title": "State: Invalid unknown status value (\"refunded\")",
+      "category": "State",
+      "method": "PUT",
+      "path": "/api/admin/orders/{{orderId}}/status",
+      "auth": "admin",
+      "body": {
+        "status": "refunded"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Status not in enum [pending, confirmed, shipping, delivered, canceled]."
+    },
+    {
+      "tc_id": "TC-FR08-21",
+      "title": "State: Cancel non-existent order ID 999999",
+      "category": "State",
+      "method": "PUT",
+      "path": "/api/orders/999999/cancel",
+      "auth": "user",
+      "expected_status": 404,
+      "audit_label": "VALID",
+      "audit_reason": "Non-existent order should return 404."
+    },
+    {
+      "tc_id": "TC-FR08-22",
+      "title": "State: Create second order & valid cancel while pending",
+      "category": "State",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "total_amount": 150000,
+        "shipping_address": "789 Tran Hung Dao, TP.HCM"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "save_id_var": "orderId",
+      "audit_label": "INCOMPLETE",
+      "audit_reason": "AI omitted pre-condition order creation before testing valid pending->canceled; added checkout step."
+    },
+    {
+      "tc_id": "TC-FR08-23",
+      "title": "SEC-03: Checkout without Authorization token (401)",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "none",
+      "body": {
+        "total_amount": 200000,
+        "shipping_address": "123 Le Loi"
+      },
+      "expected_status": 401,
+      "audit_label": "VALID",
+      "audit_reason": "Unauthenticated checkout must return 401."
+    },
+    {
+      "tc_id": "TC-FR08-24",
+      "title": "SEC-03: Checkout with malformed/expired JWT token",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "Bearer invalid.jwt.token",
+      "body": {
+        "total_amount": 200000,
+        "shipping_address": "123 Le Loi"
+      },
+      "expected_status": [
+        401,
+        403
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Invalid JWT must be rejected."
+    },
+    {
+      "tc_id": "TC-FR08-25",
+      "title": "SEC-02 (IDOR): User 2 reads User 1 order GET /api/orders/{{orderId}}",
+      "category": "Security",
+      "method": "GET",
+      "path": "/api/orders/{{orderId}}",
+      "auth": "user2",
+      "expected_status": [
+        403,
+        404
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "IDOR check: User 2 must not view User 1 order details."
+    },
+    {
+      "tc_id": "TC-FR08-26",
+      "title": "SEC-02 (IDOR): User 2 cancels User 1 order PUT /api/orders/{{orderId}}/cancel",
+      "category": "Security",
+      "method": "PUT",
+      "path": "/api/orders/{{orderId}}/cancel",
+      "auth": "user2",
+      "expected_status": [
+        403,
+        404
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "IDOR check: User 2 must not cancel User 1 order."
+    },
+    {
+      "tc_id": "TC-FR08-27",
+      "title": "SEC-04 (Price Tampering): Client sends total_amount = 1 for expensive cart",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "total_amount": 1,
+        "shipping_address": "123 Le Loi"
+      },
+      "expected_status": [
+        400,
+        403
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Server must calculate total from DB product prices, not trust client total_amount."
+    },
+    {
+      "tc_id": "TC-FR08-28",
+      "title": "SEC-01: SQL Injection in shipping_address",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "total_amount": 100000,
+        "shipping_address": "'; DROP TABLE orders;--"
+      },
+      "expected_status": [
+        200,
+        400
+      ],
+      "audit_label": "INCOMPLETE",
+      "audit_reason": "AI assumed 400; parameterized SQL safely stores string without executing SQL."
+    },
+    {
+      "tc_id": "TC-FR08-29",
+      "title": "SEC-02: Stored XSS in shipping_address",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "total_amount": 100000,
+        "shipping_address": "<img src=x onerror=alert(1)>"
+      },
+      "expected_status": [
+        400,
+        422
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "XSS payload in address should be sanitized/rejected."
+    },
+    {
+      "tc_id": "TC-FR08-30",
+      "title": "SEC-03: Regular user tries to change own order status to delivered",
+      "category": "Security",
+      "method": "PUT",
+      "path": "/api/admin/orders/{{orderId}}/status",
+      "auth": "user",
+      "body": {
+        "status": "delivered"
+      },
+      "expected_status": 403,
+      "audit_label": "VALID",
+      "audit_reason": "Only admin can update order status."
+    },
+    {
+      "tc_id": "TC-FR08-31",
+      "title": "SEC-05: Mass Assignment user_id spoofing in checkout body",
+      "category": "Security",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "user_id": 1,
+        "total_amount": 100000,
+        "shipping_address": "Spoof Address"
+      },
+      "expected_status": [
+        200,
+        400,
+        403
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Server must derive user_id from JWT, never request body."
+    },
+    {
+      "tc_id": "TC-FR08-32",
+      "title": "Schema: Checkout response contains message and orderId/id",
+      "category": "Schema",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "total_amount": 200000,
+        "shipping_address": "Schema Street"
+      },
+      "expected_status": [
+        200,
+        201
+      ],
+      "expected_keys": [
+        "message"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Checks JSON schema of checkout response."
+    },
+    {
+      "tc_id": "TC-FR08-33",
+      "title": "Schema: GET /api/orders/my-orders returns array of orders",
+      "category": "Schema",
+      "method": "GET",
+      "path": "/api/orders/my-orders",
+      "auth": "user",
+      "expected_status": 200,
+      "expected_keys": [
+        "id",
+        "total_amount",
+        "status"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Validates order history item keys."
+    },
+    {
+      "tc_id": "TC-FR08-34",
+      "title": "Schema: GET /api/orders/{{orderId}} returns order detail schema",
+      "category": "Schema",
+      "method": "GET",
+      "path": "/api/orders/{{orderId}}",
+      "auth": "user",
+      "expected_status": 200,
+      "expected_keys": [
+        "id",
+        "user_id",
+        "total_amount",
+        "shipping_address",
+        "status"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Validates single order detail schema."
+    },
+    {
+      "tc_id": "TC-FR08-35",
+      "title": "Schema: PUT /api/orders/{{orderId}}/cancel valid while pending",
+      "category": "Schema",
+      "method": "PUT",
+      "path": "/api/orders/{{orderId}}/cancel",
+      "auth": "user",
+      "expected_status": 200,
+      "expected_keys": [
+        "message"
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "Valid cancel on pending order."
+    },
+    {
+      "tc_id": "TC-FR08-36",
+      "title": "Schema: Wrong HTTP method GET /api/checkout rejected",
+      "category": "Schema",
+      "method": "GET",
+      "path": "/api/checkout",
+      "auth": "user",
+      "expected_status": [
+        404,
+        405
+      ],
+      "audit_label": "VALID",
+      "audit_reason": "GET is not supported on /api/checkout."
+    },
+    {
+      "tc_id": "TC-FR08-EXT-01",
+      "title": "[Extended] State: Cancel already-canceled order twice (idempotency)",
+      "category": "State",
+      "source": "human_extended",
+      "method": "PUT",
+      "path": "/api/orders/{{orderId}}/cancel",
+      "auth": "user",
+      "expected_status": [
+        400,
+        409
+      ],
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: AI tested pending->canceled but missed double-cancel on an already canceled order."
+    },
+    {
+      "tc_id": "TC-FR08-EXT-02",
+      "title": "[Extended] State: Illegal jump pending -> delivered skipping confirmed & shipping",
+      "category": "State",
+      "source": "human_extended",
+      "method": "PUT",
+      "path": "/api/admin/orders/{{orderId}}/status",
+      "auth": "admin",
+      "body": {
+        "status": "delivered"
+      },
+      "expected_status": [
+        400,
+        409
+      ],
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: AI only tested backward transition, missed forward state skip (canceled/pending -> delivered)."
+    },
+    {
+      "tc_id": "TC-FR08-EXT-03",
+      "title": "[Extended] Checkout with empty cart after previous order (cart-not-cleared bug check)",
+      "category": "Domain",
+      "source": "human_extended",
+      "method": "GET",
+      "path": "/api/cart",
+      "auth": "user",
+      "expected_status": 200,
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: Verifies whether POST /api/checkout cleared userCarts in backend."
+    },
+    {
+      "tc_id": "TC-FR08-EXT-04",
+      "title": "[Extended] Checkout with floating point total_amount = 199999.99",
+      "category": "Domain",
+      "source": "human_extended",
+      "method": "POST",
+      "path": "/api/checkout",
+      "auth": "user",
+      "body": {
+        "total_amount": 199999.99,
+        "shipping_address": "BVA Float Street"
+      },
+      "expected_status": [
+        200,
+        400
+      ],
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: AI missed non-integer VND currency edge case."
+    },
+    {
+      "tc_id": "TC-FR08-EXT-05",
+      "title": "[Extended] IDOR via SQLi in order :id param GET /api/orders/1 OR 1=1",
+      "category": "Security",
+      "source": "human_extended",
+      "method": "GET",
+      "path": "/api/orders/1%20OR%201=1",
+      "auth": "user2",
+      "expected_status": [
+        400,
+        403,
+        404
+      ],
+      "audit_label": "EXTENDED",
+      "audit_reason": "Human added: AI only tested SQLi in JSON body, missed URL path parameter :id."
+    }
+  ]
+}

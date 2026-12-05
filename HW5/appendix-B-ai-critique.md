@@ -1,0 +1,7 @@
+# Phụ Lục B: Phê Bình AI (AI Critique)
+
+Trong đồ án HW05 với Grafana k6 trên hệ thống EShop, AI giúp tăng tốc rõ rệt việc dựng khung kịch bản và tổng hợp bảng số liệu lớn, nhưng lại bộc lộ nhiều điểm mù nghiêm trọng khi thiếu ngữ cảnh thực thi thực tế.
+
+Thứ nhất, ở khâu thiết kế kịch bản, AI tự suy đoán cấu hình mặc định (đặt cổng `localhost:5000` thay vì `3000`, chọn Stress chỉ `250 VUs` không đủ bão hòa máy 12 nhân) và bỏ qua trạng thái cơ sở dữ liệu. Do `eshop-sut` tự xóa và tạo lại bảng `users` về hai tài khoản mỗi lần khởi động server, kịch bản thô của AI gặp lỗi 401 tới 56,78% ở lần chạy đầu cho tới khi con người viết `seed_users.mjs`. Thứ hai, khi phân tích log JSON ở Nhiệm vụ 2, dù đọc đúng phân vị, AI lại mắc thiên lệch xác nhận theo mẫu thương mại điện tử phổ thông: tự bịa ra thuật toán băm `bcrypt`, bịa cột tồn kho và các bảng không tồn tại như `order_items`, `cart_items`, đồng thời đề xuất chạy PM2 Cluster nhiều tiến trình mà không thấy biến giỏ hàng `userCarts` nằm cục bộ trên RAM sẽ mất trạng thái. Nguyên nhân cốt lõi là AI chỉ suy luận trên xác suất văn bản huấn luyện thay vì đối chiếu mã nguồn và chạy trên phần cứng thật.
+
+Nguyên tắc cộng tác quan trọng nhất tôi rút ra là luôn đặt AI dưới sự kiểm soát chặt chẽ của con người: mọi đầu ra của AI đều phải qua cổng kiểm định tự động (`validate_k6_plan.mjs`, `parse_k6_summary.mjs`), kiểm chứng trực tiếp với mã nguồn SUT và số liệu thực nghiệm trước khi kết luận.
