@@ -25,7 +25,9 @@
         "password"
       ],
       "audit_label": "VALID",
-      "audit_reason": "Matches api_specification.md §1.1 (200 OK with message & id)."
+      "audit_reason": "Matches api_specification.md §1.1 (200 OK with message & id).",
+      "audit_reasoning": "Matches api_specification.md §1.1 (200 OK with message & id).",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-02",
@@ -45,7 +47,9 @@
         "id"
       ],
       "audit_label": "VALID",
-      "audit_reason": "Valid equivalence class; also provisions User2 for FR-08 IDOR tests."
+      "audit_reason": "Valid equivalence class; also provisions User2 for FR-08 IDOR tests.",
+      "audit_reasoning": "Valid equivalence class; also provisions User2 for FR-08 IDOR tests.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-03",
@@ -64,7 +68,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Invalid EP for required name field."
+      "audit_reason": "Invalid EP for required name field.",
+      "audit_reasoning": "Invalid EP for required name field.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-04",
@@ -83,7 +89,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Invalid EP: whitespace-only name should be rejected."
+      "audit_reason": "Invalid EP: whitespace-only name should be rejected.",
+      "audit_reasoning": "Invalid EP: whitespace-only name should be rejected.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-05",
@@ -101,7 +109,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Missing mandatory field name."
+      "audit_reason": "Missing mandatory field name.",
+      "audit_reasoning": "Missing mandatory field name.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-06",
@@ -120,7 +130,9 @@
         400
       ],
       "audit_label": "INCOMPLETE",
-      "audit_reason": "AI assumed min length=2 without spec basis; updated expected status to accept 200 or 400."
+      "audit_reason": "AI assumed min length=2 without spec basis; updated expected status to accept 200 or 400.",
+      "audit_reasoning": "AI assumed min length=2 without spec basis; updated expected status to accept 200 or 400.",
+      "correction": "[Payload sau sửa]\nPOST /api/register (Auth: none)\n{\"name\": \"A\", \"email\": \"hw06_bva_name1@eshop.com\", \"password\": \"Password123!\"}\n[Expected sau sửa]: HTTP 200 / 400\n[Giải thích]: Giữ nguyên payload 1 ký tự; sửa Expected thành chấp nhận HTTP 200 hoặc 400 theo spec không quy định min length."
     },
     {
       "tc_id": "TC-FR01-07",
@@ -139,7 +151,9 @@
         400
       ],
       "audit_label": "VALID",
-      "audit_reason": "Upper boundary test for name string length."
+      "audit_reason": "Upper boundary test for name string length.",
+      "audit_reasoning": "Upper boundary test for name string length.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-08",
@@ -158,7 +172,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Invalid email format EP."
+      "audit_reason": "Invalid email format EP.",
+      "audit_reasoning": "Invalid email format EP.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-09",
@@ -177,7 +193,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Invalid email domain EP."
+      "audit_reason": "Invalid email domain EP.",
+      "audit_reasoning": "Invalid email domain EP.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-10",
@@ -196,7 +214,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Empty email should return 400."
+      "audit_reason": "Empty email should return 400.",
+      "audit_reasoning": "Empty email should return 400.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-11",
@@ -214,7 +234,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Missing required email field."
+      "audit_reason": "Missing required email field.",
+      "audit_reasoning": "Missing required email field.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-12",
@@ -233,7 +255,9 @@
         409
       ],
       "audit_label": "VALID",
-      "audit_reason": "Duplicate email must be rejected with 400/409."
+      "audit_reason": "Duplicate email must be rejected with 400/409.",
+      "audit_reasoning": "Duplicate email must be rejected with 400/409.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-13",
@@ -252,7 +276,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Below minimum password length."
+      "audit_reason": "Below minimum password length.",
+      "audit_reasoning": "Below minimum password length.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-14",
@@ -271,7 +297,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Empty password must be rejected."
+      "audit_reason": "Empty password must be rejected.",
+      "audit_reasoning": "Empty password must be rejected.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-15",
@@ -289,7 +317,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Missing mandatory password field."
+      "audit_reason": "Missing mandatory password field.",
+      "audit_reasoning": "Missing mandatory password field.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-16",
@@ -308,7 +338,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Weak password complexity check."
+      "audit_reason": "Weak password complexity check.",
+      "audit_reasoning": "Weak password complexity check.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-17",
@@ -327,7 +359,9 @@
         400
       ],
       "audit_label": "VALID",
-      "audit_reason": "Upper boundary test for password length."
+      "audit_reason": "Upper boundary test for password length.",
+      "audit_reasoning": "Upper boundary test for password length.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-18",
@@ -343,7 +377,9 @@
       },
       "expected_status": 200,
       "audit_label": "INVALID",
-      "audit_reason": "AI initially added confirmPassword mismatch expecting 400; api_specification.md §1.1 has NO confirmPassword field. Corrected to valid spec body."
+      "audit_reason": "AI initially added confirmPassword mismatch expecting 400; api_specification.md §1.1 has NO confirmPassword field. Corrected to valid spec body.",
+      "audit_reasoning": "AI initially added confirmPassword mismatch expecting 400; api_specification.md §1.1 has NO confirmPassword field. Corrected to valid spec body.",
+      "correction": "[Payload sau sửa]\nPOST /api/register (Auth: none)\n{\"name\": \"Test Spec\", \"email\": \"hw06_confpw@eshop.com\", \"password\": \"Password123!\"}\n[Expected sau sửa]: HTTP 200\n[Giải thích]: Xóa trường confirmPassword không tồn tại trong api_specification.md §1.1; sửa thành test case hợp lệ kỳ vọng HTTP 200 OK."
     },
     {
       "tc_id": "TC-FR01-19",
@@ -362,7 +398,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "SQLi payload in email must fail validation (400)."
+      "audit_reason": "SQLi payload in email must fail validation (400).",
+      "audit_reasoning": "SQLi payload in email must fail validation (400).",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-20",
@@ -381,7 +419,9 @@
         400
       ],
       "audit_label": "INCOMPLETE",
-      "audit_reason": "AI expected 400; parameterized queries may accept string safely with 200 without executing SQL."
+      "audit_reason": "AI expected 400; parameterized queries may accept string safely with 200 without executing SQL.",
+      "audit_reasoning": "AI expected 400; parameterized queries may accept string safely with 200 without executing SQL.",
+      "correction": "[Payload sau sửa]\nPOST /api/register (Auth: none)\n{\"name\": \"'; DROP TABLE users;--\", \"email\": \"hw06_sqli_name@eshop.com\", \"password\": \"Password123!\"}\n[Expected sau sửa]: HTTP 200 / 400\n[Giải thích]: Cập nhật Expected thành HTTP 200 hoặc 400: nếu backend dùng parameterized query thì lưu chuỗi an toàn với 200 OK mà không chạy SQL."
     },
     {
       "tc_id": "TC-FR01-21",
@@ -400,7 +440,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "HTML/script tags in name should be sanitized or rejected."
+      "audit_reason": "HTML/script tags in name should be sanitized or rejected.",
+      "audit_reasoning": "HTML/script tags in name should be sanitized or rejected.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-22",
@@ -424,7 +466,9 @@
         "password"
       ],
       "audit_label": "INCOMPLETE",
-      "audit_reason": "AI only checked status 403; even if 200 is returned, role must NOT become admin (verified in Extended TC)."
+      "audit_reason": "AI only checked status 403; even if 200 is returned, role must NOT become admin (verified in Extended TC).",
+      "audit_reasoning": "AI only checked status 403; even if 200 is returned, role must NOT become admin (verified in Extended TC).",
+      "correction": "[Payload sau sửa]\nPOST /api/register (Auth: none)\n{\"name\": \"Hacker\", \"email\": \"hw06_role_esc@eshop.com\", \"password\": \"Password123!\", \"role\": \"admin\"}\n[Expected sau sửa]: HTTP 200 / 400 / 403\n[Giải thích]: Mở rộng Expected [200, 400, 403] và bổ sung TC-FR01-EXT-03 đăng nhập lại để xác minh role không bị leo thang thành admin."
     },
     {
       "tc_id": "TC-FR01-23",
@@ -444,7 +488,9 @@
         "password_hash"
       ],
       "audit_label": "VALID",
-      "audit_reason": "Ensures password is never echoed back in registration response."
+      "audit_reason": "Ensures password is never echoed back in registration response.",
+      "audit_reasoning": "Ensures password is never echoed back in registration response.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-24",
@@ -465,7 +511,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Non-string email type must not cause 500 Internal Server Error."
+      "audit_reason": "Non-string email type must not cause 500 Internal Server Error.",
+      "audit_reasoning": "Non-string email type must not cause 500 Internal Server Error.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-25",
@@ -484,7 +532,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Numeric password type must be rejected cleanly with 400."
+      "audit_reason": "Numeric password type must be rejected cleanly with 400.",
+      "audit_reasoning": "Numeric password type must be rejected cleanly with 400.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-26",
@@ -503,7 +553,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Null byte must be rejected."
+      "audit_reason": "Null byte must be rejected.",
+      "audit_reasoning": "Null byte must be rejected.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-27",
@@ -518,7 +570,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Empty payload must return 400, not 500."
+      "audit_reason": "Empty payload must return 400, not 500.",
+      "audit_reasoning": "Empty payload must return 400, not 500.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-28",
@@ -530,7 +584,9 @@
       "body": "{\"name\": \"Broken\", \"email\": ",
       "expected_status": 400,
       "audit_label": "VALID",
-      "audit_reason": "Express body-parser should return 400 Bad Request."
+      "audit_reason": "Express body-parser should return 400 Bad Request.",
+      "audit_reasoning": "Express body-parser should return 400 Bad Request.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-29",
@@ -549,7 +605,9 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Invalid email with SQLi UNION clause."
+      "audit_reason": "Invalid email with SQLi UNION clause.",
+      "audit_reasoning": "Invalid email with SQLi UNION clause.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-30",
@@ -564,7 +622,9 @@
         400
       ],
       "audit_label": "VALID",
-      "audit_reason": "Ensures server does not crash or pollute Object.prototype."
+      "audit_reason": "Ensures server does not crash or pollute Object.prototype.",
+      "audit_reasoning": "Ensures server does not crash or pollute Object.prototype.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-31",
@@ -584,7 +644,9 @@
         "id"
       ],
       "audit_label": "INVALID",
-      "audit_reason": "AI expected HTTP 201 Created; api_specification.md §1.1 explicitly specifies 200 OK. Corrected expected_status to 200."
+      "audit_reason": "AI expected HTTP 201 Created; api_specification.md §1.1 explicitly specifies 200 OK. Corrected expected_status to 200.",
+      "audit_reasoning": "AI expected HTTP 201 Created; api_specification.md §1.1 explicitly specifies 200 OK. Corrected expected_status to 200.",
+      "correction": "[Payload sau sửa]\nPOST /api/register (Auth: none)\n{\"name\": \"Schema User\", \"email\": \"hw06_schema_01@eshop.com\", \"password\": \"Password123!\"}\n[Expected sau sửa]: HTTP 200; JSON keys: message, id\n[Giải thích]: Sửa Expected Status từ 201 Created thành HTTP 200 OK theo đúng api_specification.md §1.1."
     },
     {
       "tc_id": "TC-FR01-32",
@@ -604,7 +666,9 @@
         "id"
       ],
       "audit_label": "VALID",
-      "audit_reason": "Matches exact keys in api_specification.md §1.1."
+      "audit_reason": "Matches exact keys in api_specification.md §1.1.",
+      "audit_reasoning": "Matches exact keys in api_specification.md §1.1.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-33",
@@ -626,7 +690,9 @@
         "error"
       ],
       "audit_label": "VALID",
-      "audit_reason": "Standard Express error JSON shape."
+      "audit_reason": "Standard Express error JSON shape.",
+      "audit_reasoning": "Standard Express error JSON shape.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-34",
@@ -640,7 +706,9 @@
         405
       ],
       "audit_label": "VALID",
-      "audit_reason": "Only POST is defined for /api/register."
+      "audit_reason": "Only POST is defined for /api/register.",
+      "audit_reasoning": "Only POST is defined for /api/register.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-35",
@@ -664,7 +732,9 @@
         "id"
       ],
       "audit_label": "VALID",
-      "audit_reason": "Checks strict vs permissive JSON body handling."
+      "audit_reason": "Checks strict vs permissive JSON body handling.",
+      "audit_reasoning": "Checks strict vs permissive JSON body handling.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-36",
@@ -684,7 +754,9 @@
         "id"
       ],
       "audit_label": "VALID",
-      "audit_reason": "Verifies UTF-8 Vietnamese character handling."
+      "audit_reason": "Verifies UTF-8 Vietnamese character handling.",
+      "audit_reasoning": "Verifies UTF-8 Vietnamese character handling.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-EXT-01",
@@ -704,7 +776,9 @@
         409
       ],
       "audit_label": "EXTENDED",
-      "audit_reason": "Human added: AI only tested exact-case duplicate email; SQLite default comparison is case-sensitive, risking duplicate accounts by case."
+      "audit_reason": "Human added: AI only tested exact-case duplicate email; SQLite default comparison is case-sensitive, risking duplicate accounts by case.",
+      "audit_reasoning": "Human added: AI only tested exact-case duplicate email; SQLite default comparison is case-sensitive, risking duplicate accounts by case.\n\nLý do AI bỏ sót (Characteristics of the API & Model limitations): AI mặc định giả định CSDL so sánh email không phân biệt hoa/thường theo chuẩn chung, không xét đặc thù của SQLite/EShop SUT dùng so sánh chuỗi mặc định dễ phát sinh trùng tài khoản khác case.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-EXT-02",
@@ -724,7 +798,9 @@
         409
       ],
       "audit_label": "EXTENDED",
-      "audit_reason": "Human added: AI missed untrimmed email bypass for duplicate check."
+      "audit_reason": "Human added: AI missed untrimmed email bypass for duplicate check.",
+      "audit_reasoning": "Human added: AI missed untrimmed email bypass for duplicate check.\n\nLý do AI bỏ sót (Prompt quality & Model limitations): Prompt chỉ yêu cầu các lớp format sai điển hình; AI chỉ test email thiếu @ hoặc rỗng mà bỏ qua lỗi thiếu .trim() trước khi kiểm tra trùng lặp.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-EXT-03",
@@ -743,7 +819,9 @@
         "token"
       ],
       "audit_label": "EXTENDED",
-      "audit_reason": "Human added: Cross-checks whether role:admin from TC-FR01-22 was persisted."
+      "audit_reason": "Human added: Cross-checks whether role:admin from TC-FR01-22 was persisted.",
+      "audit_reasoning": "Human added: Cross-checks whether role:admin from TC-FR01-22 was persisted.\n\nLý do AI bỏ sót (Model limitations): AI sinh test case đơn lẻ theo từng request nên chỉ kiểm tra status code tại /api/register, không thiết kế được chuỗi kiểm chứng chéo (multi-step) qua /api/login để xác minh role lưu trong DB.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-EXT-04",
@@ -763,7 +841,9 @@
         413
       ],
       "audit_label": "EXTENDED",
-      "audit_reason": "Human added: AI only tested BVA 255 chars, missed 10KB payload boundary."
+      "audit_reason": "Human added: AI only tested BVA 255 chars, missed 10KB payload boundary.",
+      "audit_reasoning": "Human added: AI only tested BVA 255 chars, missed 10KB payload boundary.\n\nLý do AI bỏ sót (Prompt quality): Prompt biên tập trung vào giới hạn chuẩn (1–255 ký tự), khiến AI không mở rộng sang ngưỡng tải lớn (DoS / buffer limit 10KB) của Express body-parser.",
+      "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR01-EXT-05",
@@ -783,7 +863,9 @@
         409
       ],
       "audit_label": "EXTENDED",
-      "audit_reason": "Human added: Verifies duplicate email rejection on dynamically registered user (catches missing UNIQUE constraint bug)."
+      "audit_reason": "Human added: Verifies duplicate email rejection on dynamically registered user (catches missing UNIQUE constraint bug).",
+      "audit_reasoning": "Human added: Verifies duplicate email rejection on dynamically registered user (catches missing UNIQUE constraint bug).\n\nLý do AI bỏ sót (Model limitations & Characteristics of the API): AI chỉ gắn cứng email seed có sẵn (admin@eshop.com), không tự suy luận kịch bản kiểm tra trùng lặp dữ liệu sinh động (stateful) ngay trong cùng phiên chạy.",
+      "correction": "Không cần sửa (giữ nguyên)"
     }
   ]
 }
