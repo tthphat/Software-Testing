@@ -705,7 +705,8 @@
       ],
       "audit_label": "EXTENDED",
       "audit_reasoning": "Human added: AI missed non-integer VND currency edge case.\n\nLý do AI bỏ sót (Characteristics of the API & Prompt quality): Tiền tệ VNĐ thường là số nguyên nên AI chỉ test số âm và 0, bỏ sót biên kiểu số thực (float) khi API không ép kiểu integer.",
-      "correction": "Không cần sửa (giữ nguyên)"
+      "correction": "Không cần sửa (giữ nguyên)",
+      "save_id_var": "orderId"
     },
     {
       "tc_id": "TC-FR08-EXT-05",

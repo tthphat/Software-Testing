@@ -36,19 +36,19 @@
       "title": "Admin: GET /api/admin/coupons succeeds with adminToken",
       "category": "Domain",
       "method": "GET",
-      "path": "/api/admin/coupons",
+      "path": "/api/coupons",
       "auth": "admin",
       "expected_status": 200,
-      "audit_label": "VALID",
-      "audit_reasoning": "Authorized admin access to coupons.",
-      "correction": "Không cần sửa (giữ nguyên)"
+      "audit_label": "INVALID",
+      "audit_reasoning": "AI tự suy diễn endpoint lấy mã giảm giá có tiền tố /api/admin/coupons (trả 404); thực tế api_specification.md §5.2 quy định GET /api/coupons.",
+      "correction": "[Payload sau sửa]\nGET /api/coupons (Auth: admin) (no body)\n[Expected sau sửa]: HTTP 200\n[Giải thích]: Đổi đường dẫn /api/admin/coupons -> /api/coupons khớp với api_specification.md."
     },
     {
       "tc_id": "TC-FR12-04",
       "title": "Admin: POST /api/admin/products creates valid product",
       "category": "Domain",
       "method": "POST",
-      "path": "/api/admin/products",
+      "path": "/api/products",
       "auth": "admin",
       "body": {
         "name": "HW06 Test Product",
@@ -61,16 +61,16 @@
         201
       ],
       "save_id_var": "productId",
-      "audit_label": "VALID",
-      "audit_reasoning": "Valid admin product creation.",
-      "correction": "Không cần sửa (giữ nguyên)"
+      "audit_label": "INVALID",
+      "audit_reasoning": "AI tự suy diễn endpoint thêm sản phẩm là /api/admin/products (trả 404); thực tế api_specification.md §3.3 quy định POST /api/products.",
+      "correction": "[Payload sau sửa]\nPOST /api/products (Auth: admin)\n{\"name\": \"HW06 Test Product\", \"price\": 150000, \"description\": \"Valid product\", \"category_id\": 1}\n[Expected sau sửa]: HTTP 200 / 201\n[Giải thích]: Đổi đường dẫn /api/admin/products -> /api/products khớp với api_specification.md."
     },
     {
       "tc_id": "TC-FR12-05",
       "title": "Admin: POST /api/admin/products with negative price rejected",
       "category": "Domain",
       "method": "POST",
-      "path": "/api/admin/products",
+      "path": "/api/products",
       "auth": "admin",
       "body": {
         "name": "Bad Price Product",
@@ -82,9 +82,9 @@
         400,
         422
       ],
-      "audit_label": "VALID",
-      "audit_reasoning": "Product price must be > 0.",
-      "correction": "Không cần sửa (giữ nguyên)"
+      "audit_label": "INVALID",
+      "audit_reasoning": "AI tự suy diễn endpoint là /api/admin/products (trả 404); thực tế api_specification.md §3.3 quy định POST /api/products.",
+      "correction": "[Payload sau sửa]\nPOST /api/products (Auth: admin)\n{\"name\": \"Bad Price Product\", \"price\": -100, \"description\": \"Negative\", \"category_id\": 1}\n[Expected sau sửa]: HTTP 400 / 422\n[Giải thích]: Đổi đường dẫn /api/admin/products -> /api/products khớp với api_specification.md."
     },
     {
       "tc_id": "TC-FR12-06",
@@ -194,24 +194,24 @@
       "title": "State: Admin deletes newly created product & verifies cleanup",
       "category": "State",
       "method": "DELETE",
-      "path": "/api/admin/products/{{productId}}",
+      "path": "/api/products/{{productId}}",
       "auth": "admin",
       "expected_status": 200,
-      "audit_label": "VALID",
-      "audit_reasoning": "Valid admin product lifecycle deletion.",
-      "correction": "Không cần sửa (giữ nguyên)"
+      "audit_label": "INVALID",
+      "audit_reasoning": "AI tự suy diễn endpoint xóa sản phẩm là /api/admin/products/:id (trả 404); thực tế api_specification.md §3.3 quy định DELETE /api/products/:id.",
+      "correction": "[Payload sau sửa]\nDELETE /api/products/{{productId}} (Auth: admin) (no body)\n[Expected sau sửa]: HTTP 200\n[Giải thích]: Đổi đường dẫn /api/admin/products/{{productId}} -> /api/products/{{productId}} khớp với api_specification.md."
     },
     {
       "tc_id": "TC-FR12-13",
       "title": "State: Admin deletes already-deleted product again (404)",
       "category": "State",
       "method": "DELETE",
-      "path": "/api/admin/products/{{productId}}",
+      "path": "/api/products/{{productId}}",
       "auth": "admin",
       "expected_status": 404,
-      "audit_label": "VALID",
-      "audit_reasoning": "Deleted resource must return 404 on second delete.",
-      "correction": "Không cần sửa (giữ nguyên)"
+      "audit_label": "INVALID",
+      "audit_reasoning": "AI tự suy diễn endpoint xóa sản phẩm là /api/admin/products/:id (trả 404); thực tế api_specification.md §3.3 quy định DELETE /api/products/:id.",
+      "correction": "[Payload sau sửa]\nDELETE /api/products/{{productId}} (Auth: admin) (no body)\n[Expected sau sửa]: HTTP 404\n[Giải thích]: Đổi đường dẫn /api/admin/products/{{productId}} -> /api/products/{{productId}} khớp với api_specification.md."
     },
     {
       "tc_id": "TC-FR12-14",
@@ -329,7 +329,7 @@
       "title": "SEC-03 (Role Escalation): Regular User calls POST /api/admin/products (403)",
       "category": "Security",
       "method": "POST",
-      "path": "/api/admin/products",
+      "path": "/api/products",
       "auth": "user",
       "body": {
         "name": "Hack Prod",
@@ -338,21 +338,21 @@
         "category_id": 1
       },
       "expected_status": 403,
-      "audit_label": "VALID",
-      "audit_reasoning": "Regular user must not create catalog products.",
-      "correction": "Không cần sửa (giữ nguyên)"
+      "audit_label": "INVALID",
+      "audit_reasoning": "AI tự suy diễn endpoint là /api/admin/products (trả 404); thực tế api_specification.md §3.3 quy định POST /api/products.",
+      "correction": "[Payload sau sửa]\nPOST /api/products (Auth: user)\n{\"name\": \"Hack Prod\", \"price\": 1, \"description\": \"x\", \"category_id\": 1}\n[Expected sau sửa]: HTTP 403\n[Giải thích]: Đổi đường dẫn /api/admin/products -> /api/products khớp với api_specification.md."
     },
     {
       "tc_id": "TC-FR12-23",
       "title": "SEC-03 (Role Escalation): Regular User calls DELETE /api/admin/products/1 (403)",
       "category": "Security",
       "method": "DELETE",
-      "path": "/api/admin/products/1",
+      "path": "/api/products/1",
       "auth": "user",
       "expected_status": 403,
-      "audit_label": "VALID",
-      "audit_reasoning": "Regular user must not delete catalog products.",
-      "correction": "Không cần sửa (giữ nguyên)"
+      "audit_label": "INVALID",
+      "audit_reasoning": "AI tự suy diễn endpoint là /api/admin/products/1 (trả 404); thực tế api_specification.md §3.3 quy định DELETE /api/products/1.",
+      "correction": "[Payload sau sửa]\nDELETE /api/products/1 (Auth: user) (no body)\n[Expected sau sửa]: HTTP 403\n[Giải thích]: Đổi đường dẫn /api/admin/products/1 -> /api/products/1 khớp với api_specification.md."
     },
     {
       "tc_id": "TC-FR12-24",
@@ -382,12 +382,12 @@
       "title": "SEC-03 (Role Escalation): Regular User calls GET /api/admin/coupons (403)",
       "category": "Security",
       "method": "GET",
-      "path": "/api/admin/coupons",
+      "path": "/api/coupons",
       "auth": "user",
       "expected_status": 403,
-      "audit_label": "VALID",
-      "audit_reasoning": "Regular user must not view admin coupons.",
-      "correction": "Không cần sửa (giữ nguyên)"
+      "audit_label": "INVALID",
+      "audit_reasoning": "AI tự suy diễn endpoint là /api/admin/coupons (trả 404); thực tế api_specification.md §5.2 quy định GET /api/coupons.",
+      "correction": "[Payload sau sửa]\nGET /api/coupons (Auth: user) (no body)\n[Expected sau sửa]: HTTP 403\n[Giải thích]: Đổi đường dẫn /api/admin/coupons -> /api/coupons khớp với api_specification.md."
     },
     {
       "tc_id": "TC-FR12-26",
@@ -549,7 +549,7 @@
       "title": "Schema: Admin coupons response contains code, type, discount_value",
       "category": "Schema",
       "method": "GET",
-      "path": "/api/admin/coupons",
+      "path": "/api/coupons",
       "auth": "admin",
       "expected_status": 200,
       "expected_keys": [
@@ -557,9 +557,9 @@
         "type",
         "discount_value"
       ],
-      "audit_label": "VALID",
-      "audit_reasoning": "Validates coupon schema.",
-      "correction": "Không cần sửa (giữ nguyên)"
+      "audit_label": "INVALID",
+      "audit_reasoning": "AI tự suy diễn endpoint là /api/admin/coupons (trả 404); thực tế api_specification.md §5.2 quy định GET /api/coupons.",
+      "correction": "[Payload sau sửa]\nGET /api/coupons (Auth: admin) (no body)\n[Expected sau sửa]: HTTP 200\n[Giải thích]: Đổi đường dẫn /api/admin/coupons -> /api/coupons khớp với api_specification.md."
     },
     {
       "tc_id": "TC-FR12-EXT-01",
@@ -579,27 +579,27 @@
     },
     {
       "tc_id": "TC-FR12-EXT-02",
-      "title": "[Extended] Regular User calls POST /api/admin/categories (403)",
+      "title": "[Extended] Regular User calls POST /api/categories (403)",
       "category": "Security",
       "source": "human_extended",
       "method": "POST",
-      "path": "/api/admin/categories",
+      "path": "/api/categories",
       "auth": "user",
       "body": {
         "name": "Unauthorized Cat"
       },
       "expected_status": 403,
       "audit_label": "EXTENDED",
-      "audit_reasoning": "Human added: AI missed /api/admin/categories RBAC check.\n\nLý do AI bỏ sót (Model limitations): Khi danh sách API Admin có nhiều nhóm endpoint, AI bỏ sót nhóm quản lý danh mục (/api/admin/categories) khi lập ma trận phân quyền RBAC.",
+      "audit_reasoning": "Human added: AI missed /api/categories RBAC check.\n\nLý do AI bỏ sót (Model limitations): Khi danh sách API Admin có nhiều nhóm endpoint, AI bỏ sót nhóm quản lý danh mục (/api/categories) khi lập ma trận phân quyền RBAC.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
     {
       "tc_id": "TC-FR12-EXT-03",
-      "title": "[Extended] Regular User calls PUT /api/admin/products/1 (403)",
+      "title": "[Extended] Regular User calls PUT /api/products/1 (403)",
       "category": "Security",
       "source": "human_extended",
       "method": "PUT",
-      "path": "/api/admin/products/1",
+      "path": "/api/products/1",
       "auth": "user",
       "body": {
         "name": "Hacked Name",
