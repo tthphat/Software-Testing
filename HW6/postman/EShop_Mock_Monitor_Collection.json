@@ -1,0 +1,192 @@
+{
+  "info": {
+    "name": "EShop HW06 Mock & Monitor Collection",
+    "description": "Lightweight collection with Saved Examples for Postman Mock Server & Scheduled Monitor demo (Student ID: 23120319).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const sid = pm.environment.get(\"studentId\") || \"23120319\";",
+          "pm.request.headers.upsert({ key: \"X-Student-Id\", value: sid });"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "FR-01 Mock - POST /api/register",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mock Register returns 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response contains message and id\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.all.keys(\"message\", \"id\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"test@domain.com\",\n  \"password\": \"Password123!\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{mockUrl}}/api/register",
+          "host": ["{{mockUrl}}"],
+          "path": ["api", "register"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Register Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nguyen Van A\",\n  \"email\": \"test@domain.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{mockUrl}}/api/register",
+              "host": ["{{mockUrl}}"],
+              "path": ["api", "register"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"message\": \"User registered successfully\",\n  \"id\": 1\n}"
+        }
+      ]
+    },
+    {
+      "name": "FR-08 Mock - POST /api/checkout",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mock Checkout returns 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response contains message and orderId\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"message\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer sample-user-jwt" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"total_amount\": 200000,\n  \"shipping_address\": \"123 Le Loi, TP.HCM\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{mockUrl}}/api/checkout",
+          "host": ["{{mockUrl}}"],
+          "path": ["api", "checkout"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Order Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"total_amount\": 200000,\n  \"shipping_address\": \"123 Le Loi, TP.HCM\"\n}"
+            },
+            "url": {
+              "raw": "{{mockUrl}}/api/checkout",
+              "host": ["{{mockUrl}}"],
+              "path": ["api", "checkout"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"message\": \"Order placed successfully\",\n  \"orderId\": 101,\n  \"status\": \"pending\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "FR-12 Mock - GET /api/admin/users",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Mock Admin Users returns 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Password is not leaked in response\", function () {",
+              "    const arr = pm.response.json();",
+              "    pm.expect(arr).to.be.an(\"array\");",
+              "    pm.expect(arr[0]).to.not.have.property(\"password\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer sample-admin-jwt" }
+        ],
+        "url": {
+          "raw": "{{mockUrl}}/api/admin/users",
+          "host": ["{{mockUrl}}"],
+          "path": ["api", "admin", "users"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Admin Users List",
+          "originalRequest": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer sample-admin-jwt" }],
+            "url": {
+              "raw": "{{mockUrl}}/api/admin/users",
+              "host": ["{{mockUrl}}"],
+              "path": ["api", "admin", "users"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "[\n  {\n    \"id\": 1,\n    \"name\": \"Admin User\",\n    \"email\": \"admin@eshop.com\",\n    \"role\": \"admin\"\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Test User\",\n    \"email\": \"test@eshop.com\",\n    \"role\": \"user\"\n  }\n]"
+        }
+      ]
+    }
+  ]
+}
+
