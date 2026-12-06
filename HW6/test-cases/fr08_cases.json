@@ -21,7 +21,6 @@
       ],
       "save_token_var": "userToken",
       "audit_label": "VALID",
-      "audit_reason": "Pre-condition login to obtain User 1 JWT.",
       "audit_reasoning": "Pre-condition login to obtain User 1 JWT.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -42,7 +41,6 @@
       ],
       "save_token_var": "user2Token",
       "audit_label": "VALID",
-      "audit_reason": "Pre-condition login for IDOR User 2.",
       "audit_reasoning": "Pre-condition login for IDOR User 2.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -63,7 +61,6 @@
       ],
       "save_token_var": "adminToken",
       "audit_label": "VALID",
-      "audit_reason": "Pre-condition login for Admin state transitions.",
       "audit_reasoning": "Pre-condition login for Admin state transitions.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -80,7 +77,6 @@
       },
       "expected_status": 200,
       "audit_label": "VALID",
-      "audit_reason": "Populates cart for valid checkout.",
       "audit_reasoning": "Populates cart for valid checkout.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -104,7 +100,6 @@
       ],
       "save_id_var": "orderId",
       "audit_label": "VALID",
-      "audit_reason": "Matches api_specification.md §4.3.",
       "audit_reasoning": "Matches api_specification.md §4.3.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -124,7 +119,6 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Zero order amount should be rejected.",
       "audit_reasoning": "Zero order amount should be rejected.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -144,7 +138,6 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Negative total_amount violates business domain.",
       "audit_reasoning": "Negative total_amount violates business domain.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -164,7 +157,6 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Shipping address is mandatory.",
       "audit_reasoning": "Shipping address is mandatory.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -183,7 +175,6 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Missing mandatory field.",
       "audit_reasoning": "Missing mandatory field.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -202,7 +193,6 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Missing mandatory total_amount.",
       "audit_reasoning": "Missing mandatory total_amount.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -222,7 +212,6 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Invalid data type for numeric total_amount.",
       "audit_reasoning": "Invalid data type for numeric total_amount.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -242,7 +231,6 @@
         201
       ],
       "audit_label": "INVALID",
-      "audit_reason": "AI invented items:[{product_id, qty}] in checkout body; api_specification.md §4.3 only takes total_amount and shipping_address. Fixed body.",
       "audit_reasoning": "AI invented items:[{product_id, qty}] in checkout body; api_specification.md §4.3 only takes total_amount and shipping_address. Fixed body.",
       "correction": "[Payload sau sửa]\nPOST /api/checkout (Auth: user)\n{\"total_amount\": 100000, \"shipping_address\": \"456 Nguyen Hue, TP.HCM\"}\n[Expected sau sửa]: HTTP 200 / 201\n[Giải thích]: Thay mảng items[] bằng đúng schema api_specification.md §4.3 (total_amount, shipping_address)."
     },
@@ -259,7 +247,6 @@
         "status"
       ],
       "audit_label": "VALID",
-      "audit_reason": "Verifies initial FR-10 state is pending.",
       "audit_reasoning": "Verifies initial FR-10 state is pending.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -275,7 +262,6 @@
       },
       "expected_status": 200,
       "audit_label": "VALID",
-      "audit_reason": "Valid FR-10 forward transition.",
       "audit_reasoning": "Valid FR-10 forward transition.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -291,7 +277,6 @@
       },
       "expected_status": 200,
       "audit_label": "VALID",
-      "audit_reason": "Valid FR-10 forward transition.",
       "audit_reasoning": "Valid FR-10 forward transition.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -307,7 +292,6 @@
         409
       ],
       "audit_label": "VALID",
-      "audit_reason": "Spec §4.6 states cancel is only allowed before shipping.",
       "audit_reasoning": "Spec §4.6 states cancel is only allowed before shipping.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -323,7 +307,6 @@
       },
       "expected_status": 200,
       "audit_label": "VALID",
-      "audit_reason": "Valid final FR-10 transition.",
       "audit_reasoning": "Valid final FR-10 transition.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -339,7 +322,6 @@
         409
       ],
       "audit_label": "VALID",
-      "audit_reason": "Delivered order cannot be canceled.",
       "audit_reasoning": "Delivered order cannot be canceled.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -358,7 +340,6 @@
         409
       ],
       "audit_label": "VALID",
-      "audit_reason": "Delivered is terminal state.",
       "audit_reasoning": "Delivered is terminal state.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -377,7 +358,6 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "Status not in enum [pending, confirmed, shipping, delivered, canceled].",
       "audit_reasoning": "Status not in enum [pending, confirmed, shipping, delivered, canceled].",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -390,7 +370,6 @@
       "auth": "user",
       "expected_status": 404,
       "audit_label": "VALID",
-      "audit_reason": "Non-existent order should return 404.",
       "audit_reasoning": "Non-existent order should return 404.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -411,7 +390,6 @@
       ],
       "save_id_var": "orderId",
       "audit_label": "INCOMPLETE",
-      "audit_reason": "AI omitted pre-condition order creation before testing valid pending->canceled; added checkout step.",
       "audit_reasoning": "AI omitted pre-condition order creation before testing valid pending->canceled; added checkout step.",
       "correction": "[Payload sau sửa]\nPOST /api/checkout (Auth: user)\n{\"total_amount\": 150000, \"shipping_address\": \"789 Tran Hung Dao, TP.HCM\"}\n[Expected sau sửa]: HTTP 200 / 201\n[Giải thích]: Chuyển thành bước gọi POST /api/checkout tạo đơn ở trạng thái pending và lưu orderId trước khi thực hiện hủy đơn."
     },
@@ -428,7 +406,6 @@
       },
       "expected_status": 401,
       "audit_label": "VALID",
-      "audit_reason": "Unauthenticated checkout must return 401.",
       "audit_reasoning": "Unauthenticated checkout must return 401.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -448,7 +425,6 @@
         403
       ],
       "audit_label": "VALID",
-      "audit_reason": "Invalid JWT must be rejected.",
       "audit_reasoning": "Invalid JWT must be rejected.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -464,7 +440,6 @@
         404
       ],
       "audit_label": "VALID",
-      "audit_reason": "IDOR check: User 2 must not view User 1 order details.",
       "audit_reasoning": "IDOR check: User 2 must not view User 1 order details.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -480,7 +455,6 @@
         404
       ],
       "audit_label": "VALID",
-      "audit_reason": "IDOR check: User 2 must not cancel User 1 order.",
       "audit_reasoning": "IDOR check: User 2 must not cancel User 1 order.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -500,7 +474,6 @@
         403
       ],
       "audit_label": "VALID",
-      "audit_reason": "Server must calculate total from DB product prices, not trust client total_amount.",
       "audit_reasoning": "Server must calculate total from DB product prices, not trust client total_amount.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -520,7 +493,6 @@
         400
       ],
       "audit_label": "INCOMPLETE",
-      "audit_reason": "AI assumed 400; parameterized SQL safely stores string without executing SQL.",
       "audit_reasoning": "AI assumed 400; parameterized SQL safely stores string without executing SQL.",
       "correction": "[Payload sau sửa]\nPOST /api/checkout (Auth: user)\n{\"total_amount\": 100000, \"shipping_address\": \"'; DROP TABLE orders;--\"}\n[Expected sau sửa]: HTTP 200 / 400\n[Giải thích]: Cập nhật Expected thành HTTP 200 hoặc 400 vì parameterized query lưu chuỗi an toàn không thực thi SQL."
     },
@@ -540,7 +512,6 @@
         422
       ],
       "audit_label": "VALID",
-      "audit_reason": "XSS payload in address should be sanitized/rejected.",
       "audit_reasoning": "XSS payload in address should be sanitized/rejected.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -556,7 +527,6 @@
       },
       "expected_status": 403,
       "audit_label": "VALID",
-      "audit_reason": "Only admin can update order status.",
       "audit_reasoning": "Only admin can update order status.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -578,7 +548,6 @@
         403
       ],
       "audit_label": "VALID",
-      "audit_reason": "Server must derive user_id from JWT, never request body.",
       "audit_reasoning": "Server must derive user_id from JWT, never request body.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -601,7 +570,6 @@
         "message"
       ],
       "audit_label": "VALID",
-      "audit_reason": "Checks JSON schema of checkout response.",
       "audit_reasoning": "Checks JSON schema of checkout response.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -619,7 +587,6 @@
         "status"
       ],
       "audit_label": "VALID",
-      "audit_reason": "Validates order history item keys.",
       "audit_reasoning": "Validates order history item keys.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -639,7 +606,6 @@
         "status"
       ],
       "audit_label": "VALID",
-      "audit_reason": "Validates single order detail schema.",
       "audit_reasoning": "Validates single order detail schema.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -655,7 +621,6 @@
         "message"
       ],
       "audit_label": "VALID",
-      "audit_reason": "Valid cancel on pending order.",
       "audit_reasoning": "Valid cancel on pending order.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -671,7 +636,6 @@
         405
       ],
       "audit_label": "VALID",
-      "audit_reason": "GET is not supported on /api/checkout.",
       "audit_reasoning": "GET is not supported on /api/checkout.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -688,7 +652,6 @@
         409
       ],
       "audit_label": "EXTENDED",
-      "audit_reason": "Human added: AI tested pending->canceled but missed double-cancel on an already canceled order.",
       "audit_reasoning": "Human added: AI tested pending->canceled but missed double-cancel on an already canceled order.\n\nLý do AI bỏ sót (Prompt quality & Model limitations): AI tập trung vào các chuyển đổi giữa trạng thái khác nhau (pending -> canceled, shipping -> canceled) mà bỏ qua kiểm thử lặp lại cùng thao tác trên trạng thái kết thúc (terminal state).",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -708,7 +671,6 @@
         409
       ],
       "audit_label": "EXTENDED",
-      "audit_reason": "Human added: AI only tested backward transition, missed forward state skip (canceled/pending -> delivered).",
       "audit_reasoning": "Human added: AI only tested backward transition, missed forward state skip (canceled/pending -> delivered).\n\nLý do AI bỏ sót (Model limitations): AI chỉ thử lùi trạng thái (delivered -> pending), thiếu bao quát các bước nhảy cóc tiến lên trong máy trạng thái FR-10.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -722,7 +684,6 @@
       "auth": "user",
       "expected_status": 200,
       "audit_label": "EXTENDED",
-      "audit_reason": "Human added: Verifies whether POST /api/checkout cleared userCarts in backend.",
       "audit_reasoning": "Human added: Verifies whether POST /api/checkout cleared userCarts in backend.\n\nLý do AI bỏ sót (Characteristics of the API): api_specification.md không mô tả chi tiết userCarts lưu trên RAM; AI mặc định giả định checkout tự làm rỗng giỏ nên không tạo bước kiểm chứng hậu điều kiện trên /api/cart.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -743,7 +704,6 @@
         400
       ],
       "audit_label": "EXTENDED",
-      "audit_reason": "Human added: AI missed non-integer VND currency edge case.",
       "audit_reasoning": "Human added: AI missed non-integer VND currency edge case.\n\nLý do AI bỏ sót (Characteristics of the API & Prompt quality): Tiền tệ VNĐ thường là số nguyên nên AI chỉ test số âm và 0, bỏ sót biên kiểu số thực (float) khi API không ép kiểu integer.",
       "correction": "Không cần sửa (giữ nguyên)"
     },
@@ -761,7 +721,6 @@
         404
       ],
       "audit_label": "EXTENDED",
-      "audit_reason": "Human added: AI only tested SQLi in JSON body, missed URL path parameter :id.",
       "audit_reasoning": "Human added: AI only tested SQLi in JSON body, missed URL path parameter :id.\n\nLý do AI bỏ sót (Model limitations): AI thường chỉ nhồi payload SQLi vào JSON body, bỏ qua bề mặt tấn công qua URL path parameter :id.",
       "correction": "Không cần sửa (giữ nguyên)"
     }
