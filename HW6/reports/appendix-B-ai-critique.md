@@ -1,0 +1,7 @@
+# Phụ Lục B: Phê Bình AI (AI Critique)
+
+Trong đồ án HW06 về kiểm thử API hệ thống EShop với Postman và Newman, việc ứng dụng AI từng bước giúp tăng tốc đáng kể khâu bóc tách đặc tả và sinh 108 test cases phủ đều 4 khía cạnh Domain, State, Security và Schema. Tuy nhiên, quá trình thẩm định thực tế đã bộc lộ ba nhóm sai sót đặc trưng khiến người kiểm thử không thể dùng trực tiếp đầu ra thô.
+
+Thứ nhất, AI suy diễn theo thói quen REST thông thường và ảo giác trường không có trong `api_specification.md`: tự thêm `confirmPassword` vào `/api/register`, kỳ vọng `201` thay vì `200`, bịa mảng `items[]` ở `/api/checkout`, bịa `GET /api/admin/dashboard` và tự gắn tiền tố `/api/admin/` cho 9 ca kiểm thử `/api/products`, `/api/categories` và `/api/coupons` gây lỗi `404` giả. Thứ hai, AI thiếu tư duy ngữ cảnh đa bước có trạng thái (*stateful*), như bỏ qua bước tạo đơn trước khi hủy hoặc không lưu lại `orderId` mới khiến ca chuyển trạng thái ở `FR-12` xung đột dữ liệu. Thứ ba, về bảo mật và máy trạng thái, AI bỏ sót các ca kiểm chứng chéo tinh vi như lỗ hổng `canceled -> delivered` trên `server.js`, trùng email khác chữ hoa/thường hay JWT `alg=none`.
+
+Nguyên nhân cốt lõi là AI dự đoán theo xác suất văn bản thay vì chạy thật lên backend SUT. Nguyên tắc cộng tác tôi rút ra là dùng AI như trợ lý tăng tốc, đồng thời luôn kiểm chứng qua cổng tự động, chạy thật bằng Newman và tự bổ sung các ca bảo mật biên.
