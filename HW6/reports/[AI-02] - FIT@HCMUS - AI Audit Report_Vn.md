@@ -41,6 +41,7 @@
 | **A05** | Sinh & Audit Bộ Test Cases **FR-12** (`/api/admin/*` RBAC — 36 AI TCs)                                                                                            | Antigravity  |    `INCOMPLETE`    | SV Audit (`25 VALID`, `10 INVALID`, `1 INCOMPLETE`) phát hiện AI bịa `GET /api/admin/dashboard` và tự gắn sai tiền tố `/api/admin/` cho 9 test `/api/products`, `/api/coupons`; SV sửa chuẩn spec và tự mở rộng `5` ca (`TC-FR12-EXT-01..05`).                     |
 | **A06** | Xuất Excel Test Cases (`HW06_API_TestCases_Audit.xlsx`), Collection Mock/Monitor & Báo cáo Bug (`bugs-summary.md`)                                                   | Antigravity  |    `INCOMPLETE`    | SV yêu cầu chuyển công thức động `COUNTIF/SUM`, thêm dropdown, tách cột `Correction` có payload sau sửa, đối chiếu 128 issues cũ để chỉ mở đúng `3` Issue mới (`#129`–`#131`) không trùng lặp.                                                                |
 | **A07** | Thiết lập CI/CD GitHub Actions (`.github/workflows/hw06-api-ci.yml`, `EShop_HW06_CI_Collection.json`, `cicd-report.md`) & Báo cáo Tổng hợp                      | Antigravity  |       `VALID`       | Script lọc đầu bị `0` / sai dải HTML của `newman-report.html`. SV đối soát lại regex lọc đúng `68` requests xanh từ `123` TCs, tự chạy 2 sample commits (`79a8f51` PASS & `32048a4` FAIL) và chụp ảnh minh chứng.                                                  |
+| **A08** | Chuyển đổi đặc tả `api_specification.md` sang chuẩn OpenAPI 3.0.3 (`HW6/openapi/eshop-openapi.yaml`)                                                             | Antigravity  |       `VALID`       | SV đối soát toàn bộ `23` paths / `30` operations và `13` schemas khớp 100% với `eshop-sut/api_specification.md` (đặc biệt giữ nguyên `/api/products`, `/api/categories`, `/api/coupons` không gán nhầm `/api/admin/`).                                             |
 
 ---
 
@@ -54,7 +55,19 @@
 - **(2) Output AI:** Sinh ra tệp `requirements/plan.md` gồm bảng chọn 3 Pool (`FR-01`, `FR-08`, `FR-12`), lộ trình 5 giai đoạn từ chuẩn bị SUT, tự vẽ diagram Agent Skill (G9.5), chạy pipeline 5 bước/API, tích hợp GitHub Actions 2 sample commits đến checklist chống gian lận §11.
 - **(3) Đánh giá (Verdict):** `VALID`.
 - **(4) Lý do (ISTQB):** Đáp ứng **ISTQB FL v4.0 §5.1 (Test Planning)** về xác định mục tiêu, phạm vi API, tiêu chí đầu vào/đầu ra và quản trị rủi ro tuân thủ học thuật.
-- **(5) Bản SV sửa:** 
+- **(5) Bản SV sửa:**
+
+---
+
+### Artifact A08 — Chuyển đổi đặc tả API sang OpenAPI 3.0.3 (`HW6/openapi/eshop-openapi.yaml`)
+
+- **(1) Prompt + Công cụ:**
+  - *Tool & Time:* Antigravity IDE (Gemini 4 Hydrogen) – `08/12/2026`.
+  - *Prompt:* `“Chuyển đổi toàn bộ đặc tả eshop-sut/api_specification.md sang định dạng OpenAPI 3.0.3 YAML tại HW6/openapi/eshop-openapi.yaml, giữ đúng đường dẫn gốc (/api/products, /api/categories, /api/coupons, /api/admin/*), securitySchemes JWT Bearer và toàn bộ request schemas.”`
+- **(2) Output AI:** Sinh tệp `HW6/openapi/eshop-openapi.yaml` gồm `23` paths, `30` operations, `13` component schemas và `bearerAuth` JWT.
+- **(3) Đánh giá (Verdict):** `VALID`
+- **(4) Lý do (ISTQB):** Đáp ứng **ISTQB FL v4.0 §4.2** & chuẩn **OpenAPI Specification 3.0.3**: phản ánh chính xác toàn bộ endpoint, method, tham số path/query và JSON schema từ `api_specification.md`, không mắc lỗi ảo giác tiền tố `/api/admin/` như ở A05.
+- **(5) Bản SV sửa:** Không cần chỉnh sửa thêm; đã kiểm tra cú pháp YAML hợp lệ.
 
 ---
 
@@ -66,7 +79,19 @@
 - **(2) Output AI:** Tạo thư mục `.agents/skills/api-testing-generator/` (đồng bộ `.claude/skills/`) gồm `SKILL.md`, `templates/prompt-templates.md` (4 nhánh prompt tách riêng), `templates/postman-env.template.json`, `scripts/build_postman_collection.mjs`, `scripts/validate_api_suite.mjs`, và `diagrams/api-test-generator-pseudocode.md`.
 - **(3) Đánh giá (Verdict):** `INCOMPLETE`.
 - **(4) Lý do (ISTQB):** Đáp ứng **ISTQB FL v4.0 §6.1–6.2** về chuẩn hóa kiến trúc sinh test tự động và áp đặt Quality Gate. Tuy nhiên ở bản khởi tạo, phần pseudocode chỉ ghi `4-Stage` và gộp `Newman Local` với `GitHub Actions CI/CD` thành một luồng tuần tự, chưa khớp luồng rẽ nhánh song song.
-- **(5) Bản SV sửa:** Sinh viên **tự vẽ sơ đồ kiến trúc** [`diagrams/api-test-generator.png`](../diagrams/api-test-generator.png) bằng Draw.io (có chữ ký `TRƯƠNG THÀNH PHÁT - 23120319`), đồng bộ lại pseudocode thành **5-Stage Hybrid Pipeline** với nhánh điều kiện `[if has_state_machine]` và tách riêng Stage 5 thành Local Newman vs CI/CD GitHub Actions.
+- **(5) Bản SV sửa:**
+
+---
+
+### Artifact A08 — Chuyển đổi đặc tả API sang OpenAPI 3.0.3 (`HW6/openapi/eshop-openapi.yaml`)
+
+- **(1) Prompt + Công cụ:**
+  - *Tool & Time:* Antigravity IDE (Gemini 4 Hydrogen) – `08/12/2026`.
+  - *Prompt:* `“Chuyển đổi toàn bộ đặc tả eshop-sut/api_specification.md sang định dạng OpenAPI 3.0.3 YAML tại HW6/openapi/eshop-openapi.yaml, giữ đúng đường dẫn gốc (/api/products, /api/categories, /api/coupons, /api/admin/*), securitySchemes JWT Bearer và toàn bộ request schemas.”`
+- **(2) Output AI:** Sinh tệp `HW6/openapi/eshop-openapi.yaml` gồm `23` paths, `30` operations, `13` component schemas và `bearerAuth` JWT.
+- **(3) Đánh giá (Verdict):** `VALID`
+- **(4) Lý do (ISTQB):** Đáp ứng **ISTQB FL v4.0 §4.2** & chuẩn **OpenAPI Specification 3.0.3**: phản ánh chính xác toàn bộ endpoint, method, tham số path/query và JSON schema từ `api_specification.md`, không mắc lỗi ảo giác tiền tố `/api/admin/` như ở A05.
+- **(5) Bản SV sửa:** Không cần chỉnh sửa thêm; đã kiểm tra cú pháp YAML hợp lệ. Sinh viên **tự vẽ sơ đồ kiến trúc** [`diagrams/api-test-generator.png`](../diagrams/api-test-generator.png) bằng Draw.io (có chữ ký `TRƯƠNG THÀNH PHÁT - 23120319`), đồng bộ lại pseudocode thành **5-Stage Hybrid Pipeline** với nhánh điều kiện `[if has_state_machine]` và tách riêng Stage 5 thành Local Newman vs CI/CD GitHub Actions.
 
 ---
 
@@ -78,7 +103,19 @@
 - **(2) Output AI:** Sinh ra 36 test cases AI cho `FR-01` (`TC-FR01-01`..`TC-FR01-36`: `18` Domain, `12` Security, `6` Schema).
 - **(3) Đánh giá (Verdict):** `INCOMPLETE` *(31 `VALID`, 2 `INVALID`, 3 `INCOMPLETE`)*.
 - **(4) Lý do (ISTQB):** Đáp ứng **ISTQB FL v4.0 §4.2 (EP & BVA)** và kiểm thử bảo mật OWASP. Tuy nhiên AI mắc 5 lỗi cần chỉnh: `TC-FR01-18` (bịa trường `confirmPassword` không có trong spec), `TC-FR01-31` (kỳ vọng sai `201 Created` thay vì `200 OK`), `TC-FR01-06` & `TC-FR01-20` (giả định cứng `400`), và `TC-FR01-22` (chưa kiểm chứng chéo role sau đăng ký).
-- **(5) Bản SV sửa:** Sinh viên rà soát sửa toàn bộ 5 ca sai/thiếu trên, chuẩn hóa `audit_reasoning` tiếng Việt và tự mở rộng **5 ca `EXTENDED`** (`TC-FR01-EXT-01..05`: trùng email khác chữ hoa `ADMIN@ESHOP.COM`, khoảng trắng đầu/cuối, đăng nhập chéo kiểm tra role, payload 10KB, trùng lặp trên tài khoản mới tạo).
+- **(5) Bản SV sửa:**
+
+---
+
+### Artifact A08 — Chuyển đổi đặc tả API sang OpenAPI 3.0.3 (`HW6/openapi/eshop-openapi.yaml`)
+
+- **(1) Prompt + Công cụ:**
+  - *Tool & Time:* Antigravity IDE (Gemini 4 Hydrogen) – `08/12/2026`.
+  - *Prompt:* `“Chuyển đổi toàn bộ đặc tả eshop-sut/api_specification.md sang định dạng OpenAPI 3.0.3 YAML tại HW6/openapi/eshop-openapi.yaml, giữ đúng đường dẫn gốc (/api/products, /api/categories, /api/coupons, /api/admin/*), securitySchemes JWT Bearer và toàn bộ request schemas.”`
+- **(2) Output AI:** Sinh tệp `HW6/openapi/eshop-openapi.yaml` gồm `23` paths, `30` operations, `13` component schemas và `bearerAuth` JWT.
+- **(3) Đánh giá (Verdict):** `VALID`
+- **(4) Lý do (ISTQB):** Đáp ứng **ISTQB FL v4.0 §4.2** & chuẩn **OpenAPI Specification 3.0.3**: phản ánh chính xác toàn bộ endpoint, method, tham số path/query và JSON schema từ `api_specification.md`, không mắc lỗi ảo giác tiền tố `/api/admin/` như ở A05.
+- **(5) Bản SV sửa:** Không cần chỉnh sửa thêm; đã kiểm tra cú pháp YAML hợp lệ. Sinh viên rà soát sửa toàn bộ 5 ca sai/thiếu trên, chuẩn hóa `audit_reasoning` tiếng Việt và tự mở rộng **5 ca `EXTENDED`** (`TC-FR01-EXT-01..05`: trùng email khác chữ hoa `ADMIN@ESHOP.COM`, khoảng trắng đầu/cuối, đăng nhập chéo kiểm tra role, payload 10KB, trùng lặp trên tài khoản mới tạo).
 
 ---
 
@@ -90,7 +127,19 @@
 - **(2) Output AI:** Sinh ra 36 test cases AI (`TC-FR08-01`..`TC-FR08-36`: `12` Domain, `10` State, `9` Security, `5` Schema).
 - **(3) Đánh giá (Verdict):** `INCOMPLETE` *(33 `VALID`, 1 `INVALID`, 2 `INCOMPLETE`)*.
 - **(4) Lý do (ISTQB):** Đáp ứng **ISTQB FL v4.0 §4.2.4 (State Transition Testing)** cho vòng đời đơn hàng. Tuy nhiên AI bịa cấu trúc mảng `items[]` ở `TC-FR08-12` (trong khi spec §4.3 chỉ nhận `total_amount`, `shipping_address`), thiếu bước tạo đơn hàng trước khi hủy ở `TC-FR08-22`, và chưa xử lý vòng đời biến `{{orderId}}` cho bài test kế tiếp.
-- **(5) Bản SV sửa:** Sửa `TC-FR08-12`, `TC-FR08-22`, `TC-FR08-28`, gắn `save_id_var: "orderId"` vào `TC-FR08-EXT-04` để cấp đơn `pending` sạch cho `FR-12`, và bổ sung **5 ca `EXTENDED`** (`TC-FR08-EXT-01..05`), qua đó **`TC-FR08-EXT-02` phát hiện lỗi nghiêm trọng `canceled -> delivered`** (`server.js:L550-L551`).
+- **(5) Bản SV sửa:**
+
+---
+
+### Artifact A08 — Chuyển đổi đặc tả API sang OpenAPI 3.0.3 (`HW6/openapi/eshop-openapi.yaml`)
+
+- **(1) Prompt + Công cụ:**
+  - *Tool & Time:* Antigravity IDE (Gemini 4 Hydrogen) – `08/12/2026`.
+  - *Prompt:* `“Chuyển đổi toàn bộ đặc tả eshop-sut/api_specification.md sang định dạng OpenAPI 3.0.3 YAML tại HW6/openapi/eshop-openapi.yaml, giữ đúng đường dẫn gốc (/api/products, /api/categories, /api/coupons, /api/admin/*), securitySchemes JWT Bearer và toàn bộ request schemas.”`
+- **(2) Output AI:** Sinh tệp `HW6/openapi/eshop-openapi.yaml` gồm `23` paths, `30` operations, `13` component schemas và `bearerAuth` JWT.
+- **(3) Đánh giá (Verdict):** `VALID`
+- **(4) Lý do (ISTQB):** Đáp ứng **ISTQB FL v4.0 §4.2** & chuẩn **OpenAPI Specification 3.0.3**: phản ánh chính xác toàn bộ endpoint, method, tham số path/query và JSON schema từ `api_specification.md`, không mắc lỗi ảo giác tiền tố `/api/admin/` như ở A05.
+- **(5) Bản SV sửa:** Không cần chỉnh sửa thêm; đã kiểm tra cú pháp YAML hợp lệ. Sửa `TC-FR08-12`, `TC-FR08-22`, `TC-FR08-28`, gắn `save_id_var: "orderId"` vào `TC-FR08-EXT-04` để cấp đơn `pending` sạch cho `FR-12`, và bổ sung **5 ca `EXTENDED`** (`TC-FR08-EXT-01..05`), qua đó **`TC-FR08-EXT-02` phát hiện lỗi nghiêm trọng `canceled -> delivered`** (`server.js:L550-L551`).
 
 ---
 
@@ -102,7 +151,19 @@
 - **(2) Output AI:** Sinh ra 36 test cases AI (`TC-FR12-01`..`TC-FR12-36`: `10` Domain, `6` State, `15` Security, `5` Schema).
 - **(3) Đánh giá (Verdict):** `INCOMPLETE` *(25 `VALID`, 10 `INVALID`, 1 `INCOMPLETE`)*.
 - **(4) Lý do (ISTQB):** Khi chạy thật bằng Newman vào `localhost:3000`, có tới **10 test cases bị `404`** do AI tự bịa endpoint `GET /api/admin/dashboard` (`TC-FR12-10`) và tự gắn nhầm tiền tố `/api/admin/` vào các endpoint sản phẩm/mã giảm giá vốn khai báo tại `/api/products` và `GET /api/coupons` trong `api_specification.md`; ngoài ra `TC-FR12-15` thiếu kiểm tra chặn Admin tự xóa chính mình.
-- **(5) Bản SV sửa:** Gắn nhãn `INVALID` cho cả 10 ca sai đường dẫn của AI, sửa lại đúng đặc tả `api_specification.md` (§3.3, §3.4, §5.2), bổ sung **5 ca `EXTENDED`** (`TC-FR12-EXT-01..05`: JWT `alg=none`, `POST /api/categories`, `PUT /api/products/1`, thiếu tiền tố `Bearer`, trailing slash `/users/`), và chạy lại Newman hết sạch `404` giả.
+- **(5) Bản SV sửa:**
+
+---
+
+### Artifact A08 — Chuyển đổi đặc tả API sang OpenAPI 3.0.3 (`HW6/openapi/eshop-openapi.yaml`)
+
+- **(1) Prompt + Công cụ:**
+  - *Tool & Time:* Antigravity IDE (Gemini 4 Hydrogen) – `08/12/2026`.
+  - *Prompt:* `“Chuyển đổi toàn bộ đặc tả eshop-sut/api_specification.md sang định dạng OpenAPI 3.0.3 YAML tại HW6/openapi/eshop-openapi.yaml, giữ đúng đường dẫn gốc (/api/products, /api/categories, /api/coupons, /api/admin/*), securitySchemes JWT Bearer và toàn bộ request schemas.”`
+- **(2) Output AI:** Sinh tệp `HW6/openapi/eshop-openapi.yaml` gồm `23` paths, `30` operations, `13` component schemas và `bearerAuth` JWT.
+- **(3) Đánh giá (Verdict):** `VALID`
+- **(4) Lý do (ISTQB):** Đáp ứng **ISTQB FL v4.0 §4.2** & chuẩn **OpenAPI Specification 3.0.3**: phản ánh chính xác toàn bộ endpoint, method, tham số path/query và JSON schema từ `api_specification.md`, không mắc lỗi ảo giác tiền tố `/api/admin/` như ở A05.
+- **(5) Bản SV sửa:** Không cần chỉnh sửa thêm; đã kiểm tra cú pháp YAML hợp lệ. Gắn nhãn `INVALID` cho cả 10 ca sai đường dẫn của AI, sửa lại đúng đặc tả `api_specification.md` (§3.3, §3.4, §5.2), bổ sung **5 ca `EXTENDED`** (`TC-FR12-EXT-01..05`: JWT `alg=none`, `POST /api/categories`, `PUT /api/products/1`, thiếu tiền tố `Bearer`, trailing slash `/users/`), và chạy lại Newman hết sạch `404` giả.
 
 ---
 
@@ -114,7 +175,19 @@
 - **(2) Output AI:** Sinh script `export_hw06_excel.py` xuất 4 sheet Excel, `EShop_Mock_Monitor_Collection.json`, `EShop_Mock_Environment.json`, `bugs-summary.md` và 3 file `issues/BUG-API-01..03.md`.
 - **(3) Đánh giá (Verdict):** `INCOMPLETE`.
 - **(4) Lý do (ISTQB):** Theo chuẩn **IEEE 829 Test Documentation & Defect Management**, báo cáo test và bug phải tự cập nhật khi audit và không được tạo issue trùng lặp làm nhiễu bảng theo dõi lỗi. Bản xuất Excel đầu chưa dùng dropdown list và cột `Correction` chưa kèm payload sau khi sửa; đồng thời Postman Cloud Monitor ban đầu bị `No response` do thiếu hướng dẫn đồng bộ biến *Shared value*.
-- **(5) Bản SV sửa:** Sinh viên yêu cầu bổ sung dropdown Data Validation, công thức động `COUNTIF/SUM` + 2 biểu đồ, tách riêng 10 nhóm lỗi trùng để liên kết GitHub Issues cũ (`#1`–`#124`), tự mở **3 Issue mới (`#129`, `#130`, `#131`)** trên `tthphat/eshop-sut` và chụp ảnh bằng chứng Postman & GitHub Issues.
+- **(5) Bản SV sửa:**
+
+---
+
+### Artifact A08 — Chuyển đổi đặc tả API sang OpenAPI 3.0.3 (`HW6/openapi/eshop-openapi.yaml`)
+
+- **(1) Prompt + Công cụ:**
+  - *Tool & Time:* Antigravity IDE (Gemini 4 Hydrogen) – `08/12/2026`.
+  - *Prompt:* `“Chuyển đổi toàn bộ đặc tả eshop-sut/api_specification.md sang định dạng OpenAPI 3.0.3 YAML tại HW6/openapi/eshop-openapi.yaml, giữ đúng đường dẫn gốc (/api/products, /api/categories, /api/coupons, /api/admin/*), securitySchemes JWT Bearer và toàn bộ request schemas.”`
+- **(2) Output AI:** Sinh tệp `HW6/openapi/eshop-openapi.yaml` gồm `23` paths, `30` operations, `13` component schemas và `bearerAuth` JWT.
+- **(3) Đánh giá (Verdict):** `VALID`
+- **(4) Lý do (ISTQB):** Đáp ứng **ISTQB FL v4.0 §4.2** & chuẩn **OpenAPI Specification 3.0.3**: phản ánh chính xác toàn bộ endpoint, method, tham số path/query và JSON schema từ `api_specification.md`, không mắc lỗi ảo giác tiền tố `/api/admin/` như ở A05.
+- **(5) Bản SV sửa:** Không cần chỉnh sửa thêm; đã kiểm tra cú pháp YAML hợp lệ. Sinh viên yêu cầu bổ sung dropdown Data Validation, công thức động `COUNTIF/SUM` + 2 biểu đồ, tách riêng 10 nhóm lỗi trùng để liên kết GitHub Issues cũ (`#1`–`#124`), tự mở **3 Issue mới (`#129`, `#130`, `#131`)** trên `tthphat/eshop-sut` và chụp ảnh bằng chứng Postman & GitHub Issues.
 
 ---
 
@@ -130,14 +203,26 @@
 
 ---
 
+### Artifact A08 — Chuyển đổi đặc tả API sang OpenAPI 3.0.3 (`HW6/openapi/eshop-openapi.yaml`)
+
+- **(1) Prompt + Công cụ:**
+  - *Tool & Time:* Antigravity IDE (Gemini 4 Hydrogen) – `08/12/2026`.
+  - *Prompt:* `“Chuyển đổi toàn bộ đặc tả eshop-sut/api_specification.md sang định dạng OpenAPI 3.0.3 YAML tại HW6/openapi/eshop-openapi.yaml, giữ đúng đường dẫn gốc (/api/products, /api/categories, /api/coupons, /api/admin/*), securitySchemes JWT Bearer và toàn bộ request schemas.”`
+- **(2) Output AI:** Sinh tệp `HW6/openapi/eshop-openapi.yaml` gồm `23` paths, `30` operations, `13` component schemas và `bearerAuth` JWT.
+- **(3) Đánh giá (Verdict):** `VALID`
+- **(4) Lý do (ISTQB):** Đáp ứng **ISTQB FL v4.0 §4.2** & chuẩn **OpenAPI Specification 3.0.3**: phản ánh chính xác toàn bộ endpoint, method, tham số path/query và JSON schema từ `api_specification.md`, không mắc lỗi ảo giác tiền tố `/api/admin/` như ở A05.
+- **(5) Bản SV sửa:** 
+
+---
+
 ## 5. Tổng kết Độ chính xác AI (AI Accuracy Summary)
 
-| Chỉ số                                                       | Số lượng Artifact | Tỉ lệ (%) |
-| :------------------------------------------------------------- | :------------------: | :---------: |
-| **Tổng artifact AI sinh đã audit**                    |        `7`        | `100.0%` |
-| **VALID (đúng, dùng nguyên hoặc tinh chỉnh nhỏ)** |  `2` *(A01, A07)*  |  `28.6%`  |
-| **INVALID (sai hoàn toàn; loại bỏ)**                 |        `0`        |  `0.0%`  |
-| **INCOMPLETE (chấp nhận sau khi SV sửa / bổ sung)**  | `5` *(A02–A06)* |  `71.4%`  |
+| Chỉ số                                                       |   Số lượng Artifact   | Tỉ lệ (%) |
+| :------------------------------------------------------------- | :-----------------------: | :---------: |
+| **Tổng artifact AI sinh đã audit**                    |           `8`           | `100.0%` |
+| **VALID (đúng, dùng nguyên hoặc tinh chỉnh nhỏ)** | `3` *(A01, A07, A08)* |  `37.5%`  |
+| **INVALID (sai hoàn toàn; loại bỏ)**                 |           `0`           |  `0.0%`  |
+| **INCOMPLETE (chấp nhận sau khi SV sửa / bổ sung)**  |   `5` *(A02–A06)*   |  `62.5%`  |
 
 *(Xét ở mức độ chi tiết **108 Test Cases** do AI sinh ra cho 3 API: **`89` `VALID` (`82.4%`)**, **`13` `INVALID` (`12.0%`)**, **`6` `INCOMPLETE` (`5.6%`)**; cộng thêm **`15` Test Cases tự mở rộng** của sinh viên thành **`123` Test Cases** hoàn chỉnh.)*
 
@@ -158,20 +243,21 @@
 ---
 
 ### Chữ ký xác nhận của Sinh viên
-- **Họ tên sinh viên (in hoa):** TRƯƠNG THÀNH PHÁT  
-- **MSSV:** 23120319  
-- **Lớp / Khóa:** Kiểm thử phần mềm - CQ2023/3 - Khóa 2023  
-- **Môn học:** CS423 / CSC13003 – Kiểm thử phần mềm  
-- **Giảng viên:** TS. Trần Duy Hoàng, ThS. Trương Phước Lộc, ThS. Hồ Tuấn Thanh, TS. Lâm Quang Vũ  
-- **Ngày:** 07/12/2026  
+
+- **Họ tên sinh viên (in hoa):** TRƯƠNG THÀNH PHÁT
+- **MSSV:** 23120319
+- **Lớp / Khóa:** Kiểm thử phần mềm - CQ2023/3 - Khóa 2023
+- **Môn học:** CS423 / CSC13003 – Kiểm thử phần mềm
+- **Giảng viên:** TS. Trần Duy Hoàng, ThS. Trương Phước Lộc, ThS. Hồ Tuấn Thanh, TS. Lâm Quang Vũ
+- **Ngày:** 07/12/2026
 - **Chữ ký:** *Trương Thành Phát*
 
 ---
 
 ### Tham khảo
+
 - Kharbach, M. (2026). *AI Use Policy Templates for Higher Education*. CC BY-NC-SA 4.0.
 - ISTQB Foundation Level Syllabus (v4.0.1).
 - Postman Inc. (2026). *Postman Learning Center & Newman CLI Documentation*.
 - OWASP Foundation (2023). *OWASP API Security Top 10:2023*.
 - Hardman, P. (2025). *A Post-AI Learning Taxonomy*.
-

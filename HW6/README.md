@@ -69,6 +69,8 @@
 │   └── BUG-API-03-stored-xss-register-checkout.md
 ├── newman/
 │   └── newman-report.html                          # Báo cáo Newman HTML đầy đủ (localhost:3000)
+├── openapi/
+│   └── eshop-openapi.yaml                          # Đặc tả OpenAPI 3.0.3 chuyển đổi từ api_specification.md
 ├── postman/
 │   ├── EShop_HW06_Collection.json                  # Bộ 123 requests (Pre-request X-Student-Id)
 │   ├── EShop_HW06_CI_Collection.json               # Bộ 68 requests CI Regression Gate
