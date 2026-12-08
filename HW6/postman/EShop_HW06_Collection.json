@@ -4093,7 +4093,10 @@
                   "});",
                   "pm.test(\"[TC-FR08-EXT-04] Response time is under 2000ms\", function () {",
                   "    pm.expect(pm.response.responseTime).to.be.below(2000);",
-                  "});"
+                  "});",
+                  "if (pm.response.code === 200 || pm.response.code === 201) {",
+                  "    try { const d = pm.response.json(); if (d.id || d.orderId) pm.environment.set(\"orderId\", String(d.id || d.orderId)); } catch (e) {}",
+                  "}"
                 ]
               }
             }
@@ -4275,7 +4278,7 @@
           "response": []
         },
         {
-          "name": "TC-FR12-03 - Admin: GET /api/admin/coupons succeeds with adminToken [VALID]",
+          "name": "TC-FR12-03 - Admin: GET /api/admin/coupons succeeds with adminToken [INVALID]",
           "event": [
             {
               "listen": "test",
@@ -4305,13 +4308,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/coupons",
+              "raw": "{{baseUrl}}/api/coupons",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "admin",
                 "coupons"
               ]
             }
@@ -4319,7 +4321,7 @@
           "response": []
         },
         {
-          "name": "TC-FR12-04 - Admin: POST /api/admin/products creates valid product [VALID]",
+          "name": "TC-FR12-04 - Admin: POST /api/admin/products creates valid product [INVALID]",
           "event": [
             {
               "listen": "test",
@@ -4352,13 +4354,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/products",
+              "raw": "{{baseUrl}}/api/products",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "admin",
                 "products"
               ]
             },
@@ -4375,7 +4376,7 @@
           "response": []
         },
         {
-          "name": "TC-FR12-05 - Admin: POST /api/admin/products with negative price rejected [VALID]",
+          "name": "TC-FR12-05 - Admin: POST /api/admin/products with negative price rejected [INVALID]",
           "event": [
             {
               "listen": "test",
@@ -4405,13 +4406,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/products",
+              "raw": "{{baseUrl}}/api/products",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "admin",
                 "products"
               ]
             },
@@ -4731,7 +4731,7 @@
           "response": []
         },
         {
-          "name": "TC-FR12-12 - State: Admin deletes newly created product & verifies cleanup [VALID]",
+          "name": "TC-FR12-12 - State: Admin deletes newly created product & verifies cleanup [INVALID]",
           "event": [
             {
               "listen": "test",
@@ -4761,13 +4761,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/products/{{productId}}",
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "admin",
                 "products",
                 "{{productId}}"
               ]
@@ -4776,7 +4775,7 @@
           "response": []
         },
         {
-          "name": "TC-FR12-13 - State: Admin deletes already-deleted product again (404) [VALID]",
+          "name": "TC-FR12-13 - State: Admin deletes already-deleted product again (404) [INVALID]",
           "event": [
             {
               "listen": "test",
@@ -4806,13 +4805,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/products/{{productId}}",
+              "raw": "{{baseUrl}}/api/products/{{productId}}",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "admin",
                 "products",
                 "{{productId}}"
               ]
@@ -5204,7 +5202,7 @@
           "response": []
         },
         {
-          "name": "TC-FR12-22 - SEC-03 (Role Escalation): Regular User calls POST /api/admin/products (403) [VALID]",
+          "name": "TC-FR12-22 - SEC-03 (Role Escalation): Regular User calls POST /api/admin/products (403) [INVALID]",
           "event": [
             {
               "listen": "test",
@@ -5234,13 +5232,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/products",
+              "raw": "{{baseUrl}}/api/products",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "admin",
                 "products"
               ]
             },
@@ -5257,7 +5254,7 @@
           "response": []
         },
         {
-          "name": "TC-FR12-23 - SEC-03 (Role Escalation): Regular User calls DELETE /api/admin/products/1 (403) [VALID]",
+          "name": "TC-FR12-23 - SEC-03 (Role Escalation): Regular User calls DELETE /api/admin/products/1 (403) [INVALID]",
           "event": [
             {
               "listen": "test",
@@ -5287,13 +5284,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/products/1",
+              "raw": "{{baseUrl}}/api/products/1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "admin",
                 "products",
                 "1"
               ]
@@ -5355,7 +5351,7 @@
           "response": []
         },
         {
-          "name": "TC-FR12-25 - SEC-03 (Role Escalation): Regular User calls GET /api/admin/coupons (403) [VALID]",
+          "name": "TC-FR12-25 - SEC-03 (Role Escalation): Regular User calls GET /api/admin/coupons (403) [INVALID]",
           "event": [
             {
               "listen": "test",
@@ -5385,13 +5381,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/coupons",
+              "raw": "{{baseUrl}}/api/coupons",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "admin",
                 "coupons"
               ]
             }
@@ -5872,7 +5867,7 @@
           "response": []
         },
         {
-          "name": "TC-FR12-36 - Schema: Admin coupons response contains code, type, discount_value [VALID]",
+          "name": "TC-FR12-36 - Schema: Admin coupons response contains code, type, discount_value [INVALID]",
           "event": [
             {
               "listen": "test",
@@ -5909,13 +5904,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/coupons",
+              "raw": "{{baseUrl}}/api/coupons",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "admin",
                 "coupons"
               ]
             }
@@ -5967,7 +5961,7 @@
           "response": []
         },
         {
-          "name": "TC-FR12-EXT-02 - [Extended] Regular User calls POST /api/admin/categories (403) [EXTENDED]",
+          "name": "TC-FR12-EXT-02 - [Extended] Regular User calls POST /api/categories (403) [EXTENDED]",
           "event": [
             {
               "listen": "test",
@@ -5997,13 +5991,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/categories",
+              "raw": "{{baseUrl}}/api/categories",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "admin",
                 "categories"
               ]
             },
@@ -6020,7 +6013,7 @@
           "response": []
         },
         {
-          "name": "TC-FR12-EXT-03 - [Extended] Regular User calls PUT /api/admin/products/1 (403) [EXTENDED]",
+          "name": "TC-FR12-EXT-03 - [Extended] Regular User calls PUT /api/products/1 (403) [EXTENDED]",
           "event": [
             {
               "listen": "test",
@@ -6050,13 +6043,12 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/admin/products/1",
+              "raw": "{{baseUrl}}/api/products/1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "admin",
                 "products",
                 "1"
               ]

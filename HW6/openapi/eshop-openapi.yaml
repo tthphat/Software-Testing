@@ -1,0 +1,721 @@
+openapi: 3.0.3
+info:
+  title: EShop Backend REST API
+  version: 1.0.0
+  description: >
+    Đặc tả OpenAPI 3.0.3 chuyển đổi từ `eshop-sut/api_specification.md` phục vụ kiểm thử API (HW06 - CSC13003).
+    Base URL thực thi cục bộ: http://localhost:3000.
+servers:
+  - url: http://localhost:3000
+    description: EShop Local SUT Server
+
+tags:
+  - name: Authentication
+    description: Đăng ký, đăng nhập và khôi phục mật khẩu
+  - name: Users
+    description: Thông tin và cập nhật hồ sơ cá nhân
+  - name: Products & Categories
+    description: Quản lý sản phẩm và danh mục
+  - name: Cart & Orders
+    description: Giỏ hàng, đặt hàng và theo dõi/hủy đơn hàng
+  - name: Coupons
+    description: Áp dụng và xem mã giảm giá
+  - name: Admin
+    description: API quản trị hệ thống (yêu cầu quyền Admin)
+
+paths:
+  /api/register:
+    post:
+      tags: [Authentication]
+      summary: Đăng ký tài khoản
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '200':
+          description: Đăng ký thành công
+          content:
+            application/json:
+              example:
+                message: User registered successfully
+                id: 1
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/login:
+    post:
+      tags: [Authentication]
+      summary: Đăng nhập
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Trả về chuỗi JWT token và thông tin user
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/forgot-password:
+    post:
+      tags: [Authentication]
+      summary: Quên mật khẩu (Lấy OTP)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ForgotPasswordRequest'
+      responses:
+        '200':
+          description: Tạo mã đặt lại mật khẩu thành công
+          content:
+            application/json:
+              example:
+                message: Mã đặt lại mật khẩu đã được tạo
+                resetToken: "123456"
+
+  /api/reset-password:
+    post:
+      tags: [Authentication]
+      summary: Đặt lại mật khẩu
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResetPasswordRequest'
+      responses:
+        '200':
+          description: Đặt lại mật khẩu thành công
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/users/me:
+    get:
+      tags: [Users]
+      summary: Lấy thông tin cá nhân
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Thông tin hồ sơ người dùng hiện tại
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    put:
+      tags: [Users]
+      summary: Cập nhật hồ sơ cá nhân
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateProfileRequest'
+      responses:
+        '200':
+          description: Cập nhật hồ sơ thành công
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/products:
+    get:
+      tags: [Products & Categories]
+      summary: Lấy danh sách sản phẩm
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Từ khóa tìm kiếm sản phẩm theo tên
+      responses:
+        '200':
+          description: Danh sách sản phẩm
+    post:
+      tags: [Products & Categories]
+      summary: Thêm sản phẩm (Admin)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        '200':
+          description: Thêm sản phẩm thành công
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/products/{id}:
+    get:
+      tags: [Products & Categories]
+      summary: Xem chi tiết một sản phẩm
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Chi tiết sản phẩm
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags: [Products & Categories]
+      summary: Cập nhật sản phẩm (Admin)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        '200':
+          description: Cập nhật thành công
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      tags: [Products & Categories]
+      summary: Xóa sản phẩm (Admin)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Xóa thành công
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/categories:
+    get:
+      tags: [Products & Categories]
+      summary: Lấy danh sách danh mục
+      responses:
+        '200':
+          description: Danh sách danh mục
+    post:
+      tags: [Products & Categories]
+      summary: Thêm danh mục mới (Admin)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryInput'
+      responses:
+        '200':
+          description: Tạo danh mục thành công
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/categories/{id}:
+    put:
+      tags: [Products & Categories]
+      summary: Cập nhật danh mục (Admin)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryInput'
+      responses:
+        '200':
+          description: Cập nhật danh mục thành công
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    delete:
+      tags: [Products & Categories]
+      summary: Xóa danh mục (Admin)
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Xóa danh mục thành công
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/cart:
+    get:
+      tags: [Cart & Orders]
+      summary: Lấy giỏ hàng
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Danh sách sản phẩm trong giỏ hàng
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags: [Cart & Orders]
+      summary: Thêm vào giỏ hàng
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CartItemInput'
+      responses:
+        '200':
+          description: Thêm vào giỏ hàng thành công
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/checkout:
+    post:
+      tags: [Cart & Orders]
+      summary: Đặt hàng (Checkout)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+      responses:
+        '200':
+          description: Tạo đơn hàng thành công
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/orders/my-orders:
+    get:
+      tags: [Cart & Orders]
+      summary: Lấy lịch sử đơn hàng cá nhân
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Danh sách đơn hàng của người dùng
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/orders/{id}:
+    get:
+      tags: [Cart & Orders]
+      summary: Lấy chi tiết một đơn hàng
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Chi tiết đơn hàng
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/orders/{id}/cancel:
+    put:
+      tags: [Cart & Orders]
+      summary: Hủy đơn hàng
+      description: Chuyển trạng thái đơn hàng sang `canceled`. Chỉ thực hiện khi đơn hàng chưa giao.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Hủy đơn hàng thành công
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/apply-coupon:
+    post:
+      tags: [Coupons]
+      summary: Áp dụng mã giảm giá
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplyCouponRequest'
+      responses:
+        '200':
+          description: Trả về `discount_amount` và `final_amount`
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/coupons:
+    get:
+      tags: [Coupons]
+      summary: Lấy danh sách mã giảm giá (Admin)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Danh sách mã giảm giá
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/admin/users:
+    get:
+      tags: [Admin]
+      summary: Lấy danh sách người dùng
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Danh sách toàn bộ người dùng
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/admin/users/{id}:
+    delete:
+      tags: [Admin]
+      summary: Xóa người dùng
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Xóa người dùng thành công
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/admin/orders:
+    get:
+      tags: [Admin]
+      summary: Lấy danh sách toàn bộ đơn hàng
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Danh sách toàn bộ đơn hàng
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/admin/orders/{id}/status:
+    put:
+      tags: [Admin]
+      summary: Cập nhật trạng thái đơn hàng
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderStatusUpdate'
+      responses:
+        '200':
+          description: Cập nhật trạng thái thành công
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/admin/import-products:
+    post:
+      tags: [Admin]
+      summary: Import sản phẩm từ CSV (JSON Array)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImportProductsRequest'
+      responses:
+        '200':
+          description: Import thành công
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/admin/coupons:
+    post:
+      tags: [Admin]
+      summary: Thêm mới mã giảm giá
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CouponInput'
+      responses:
+        '200':
+          description: Tạo mã giảm giá thành công
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/admin/coupons/{id}:
+    delete:
+      tags: [Admin]
+      summary: Xóa mã giảm giá
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Xóa mã giảm giá thành công
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    ResourceId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+      example: 1
+
+  responses:
+    BadRequest:
+      description: Dữ liệu đầu vào không hợp lệ (400)
+    Unauthorized:
+      description: Thiếu hoặc token không hợp lệ (401)
+    Forbidden:
+      description: Không có quyền Admin (403)
+    NotFound:
+      description: Không tìm thấy tài nguyên (404)
+
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [name, email, password]
+      properties:
+        name:
+          type: string
+          example: Nguyen Van A
+        email:
+          type: string
+          format: email
+          example: test@domain.com
+        password:
+          type: string
+          example: Password123!
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+          example: test@domain.com
+        password:
+          type: string
+          example: Password123!
+
+    ForgotPasswordRequest:
+      type: object
+      required: [email]
+      properties:
+        email:
+          type: string
+          format: email
+          example: test@domain.com
+
+    ResetPasswordRequest:
+      type: object
+      required: [email, resetToken, newPassword]
+      properties:
+        email:
+          type: string
+          format: email
+          example: test@domain.com
+        resetToken:
+          type: string
+          example: "123456"
+        newPassword:
+          type: string
+          example: NewPassword123!
+
+    UpdateProfileRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Nguyen Van A
+        shipping_address:
+          type: string
+          example: 123 Le Loi, Q1, TP.HCM
+        phone:
+          type: string
+          example: "0912345678"
+
+    ProductInput:
+      type: object
+      required: [name, price]
+      properties:
+        name:
+          type: string
+          example: Tên sản phẩm
+        price:
+          type: number
+          example: 100000
+        description:
+          type: string
+          example: Mô tả
+        imageUrl:
+          type: string
+          example: http://...
+        category_id:
+          type: integer
+          example: 1
+
+    CategoryInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+          example: Tên DM
+
+    CartItemInput:
+      type: object
+      required: [id, name, price, quantity]
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Sản phẩm A
+        price:
+          type: number
+          example: 100000
+        quantity:
+          type: integer
+          example: 2
+
+    CheckoutRequest:
+      type: object
+      required: [total_amount, shipping_address]
+      properties:
+        total_amount:
+          type: number
+          example: 200000
+        shipping_address:
+          type: string
+          example: 123 Le Loi, TP.HCM
+
+    ApplyCouponRequest:
+      type: object
+      required: [code, total_amount]
+      properties:
+        code:
+          type: string
+          example: SAVE10
+        total_amount:
+          type: number
+          example: 500000
+        user_id:
+          type: integer
+          example: 1
+
+    OrderStatusUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [pending, confirmed, shipping, delivered, canceled]
+          example: confirmed
+
+    ImportProductsRequest:
+      type: object
+      required: [products]
+      properties:
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductInput'
+
+    CouponInput:
+      type: object
+      required: [code, type, discount_value]
+      properties:
+        code:
+          type: string
+          example: TET2025
+        type:
+          type: string
+          example: percent
+        discount_value:
+          type: number
+          example: 15
+        min_order_amount:
+          type: number
+          example: 200000
+        expired_at:
+          type: string
+          format: date
+          example: "2025-01-31"
+        max_uses_per_user:
+          type: integer
+          example: 1
+

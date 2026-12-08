@@ -1,0 +1,20 @@
+{
+  "id": "eshop-hw06-mock-env",
+  "name": "EShop HW06 Mock Environment",
+  "values": [
+    {
+      "key": "mockUrl",
+      "value": "https://REPLACE_WITH_YOUR_MOCK_URL.mock.pstmn.io",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "studentId",
+      "value": "23120319",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}
+

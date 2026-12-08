@@ -1,0 +1,7 @@
+name,email,password,expected_status
+DataUser One,ddt_user1@eshop.com,Password123!,200
+DataUser Two,ddt_user2@eshop.com,Password123!,200
+,ddt_noname@eshop.com,Password123!,400
+Bad Email,not-an-email,Password123!,400
+Dup Admin,admin@eshop.com,Password123!,400
+

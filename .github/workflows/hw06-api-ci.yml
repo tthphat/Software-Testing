@@ -1,0 +1,59 @@
+name: HW06 API Testing CI/CD (Newman)
+
+on:
+  push:
+    branches: [HW6, main]
+  pull_request:
+    branches: [HW6, main]
+  workflow_dispatch:
+
+jobs:
+  api-regression-test:
+    name: Run EShop SUT API Tests (Newman)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install EShop Backend Dependencies
+        run: npm install --prefix eshop-sut/backend
+
+      - name: Install Newman & HTML Extra Reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Start EShop SUT Backend on Port 3000
+        run: |
+          nohup node eshop-sut/backend/server.js > sut-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/api/products | grep -q "200"; then
+              echo "✅ EShop SUT is ready on http://localhost:3000"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "❌ EShop SUT failed to start"
+          cat sut-server.log
+          exit 1
+
+      - name: Run Newman CI Regression Suite (FR-01, FR-08, FR-12)
+        run: |
+          mkdir -p HW6/newman
+          newman run HW6/postman/EShop_HW06_CI_Collection.json \
+            -e HW6/postman/EShop_Local.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export HW6/newman/ci-gate-report.html
+
+      - name: Upload Newman CI HTML Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw06-ci-newman-report
+          path: HW6/newman/ci-gate-report.html
+          retention-days: 30
+

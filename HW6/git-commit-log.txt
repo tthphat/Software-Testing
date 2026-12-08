@@ -1,0 +1,187 @@
+﻿0503c9d | 2026-12-07 | 23120319 | docs(hw6): add README
+5d91e1b | 2026-12-07 | 23120319 | docs(hw06): add main report, AI audit report, disclosure form, privacy checklist, and AI critique
+fc2b441 | 2026-12-07 | 23120319 | docs(hw06): add HW06 requirements specification and execution plan
+bd8e9fa | 2026-12-07 | 23120319 | ci(hw06): restore passing CI suite and add CI/CD report with PASS/FAIL evidences
+32048a4 | 2026-12-06 | 23120319 | ci(hw06): add RBAC regression check causing 1 test failure in CI pipeline
+79a8f51 | 2026-12-06 | 23120319 | ci(hw06): add GitHub Actions Newman CI pipeline (all 68 tests passing)
+0ff1c92 | 2026-12-06 | 23120319 | docs(hw06): add bug reports, GitHub issue screenshots (#129-#131), and reused HW02 evidences
+751efd1 | 2026-12-06 | 23120319 | test(hw06): add Newman HTML report (123 requests) and Postman Console/Runner/Mock/Monitor evidences
+0f34237 | 2026-12-06 | 23120319 | fix(hw06): audit and correct FR-12 endpoints to match api_specification.md and preserve pending orderId
+304ce0f | 2026-12-06 | 23120319 | fix(hw6): deduplicate audit reason in tescase file .json
+c23e6b8 | 2026-12-06 | 23120319 | fix(hw6): add refined tescase file and summary report
+3680aaa | 2026-12-05 | Truong Thanh Phat | Merge pull request #6 from tthphat/HW5
+88ec8b9 | 2026-12-05 | 23120319 | feat(hw6): add generate raw AI test cases and student extended testcase for each feature
+0b6cce0 | 2026-12-04 | 23120319 | feat(hw6): add api testing generator skill
+d703376 | 2026-12-04 | 23120319 | feat(hw6): add The AI test-generator diagram and pseudocode
+fc84ed1 | 2026-12-01 | 23120319 | chore(hw5): add some unnecessary files
+a2e46a2 | 2026-11-30 | 23120319 | chore(hw05): export final git commit log
+ed050b3 | 2026-11-30 | 23120319 | docs(hw05): finalize main report (MD+PDF), README, and AI governance documents
+be3cc59 | 2026-11-30 | 23120319 | docs(hw05): add Appendix B AI Critique (Markdown and PDF)
+b896749 | 2026-11-30 | 23120319 | docs(hw05): add FIT@HCMUS AI governance forms (AI-03, AI-05)
+70f8d1b | 2026-11-30 | 23120319 | docs(hw05): add performance bug summary and GitHub issue reports (#127, #128)
+3a409a0 | 2026-11-30 | 23120319 | docs(hw05): add same-frame test screenshots and hardware dxdiag evidence
+a3ea50b | 2026-11-29 | 23120319 | docs(HW5): add Task 3 Continuous Performance Testing CI/CD proposal
+f42055a | 2026-11-29 | 23120319 | docs(HW5): complete Task 2 AI analysis, misinterpretation hunt, and optimization audit
+9c8cf1e | 2026-11-29 | 23120319 | test(HW5): add Endurance test (11m soak) results and hardware metrics
+214211b | 2026-11-29 | 23120319 | test(HW5): add Spike test (600 VUs) results and hardware metrics
+704059d | 2026-11-29 | 23120319 | test(HW5): scale Spike test to 600 VUs and sync docs
+9023137 | 2026-11-29 | 23120319 | test(HW5): add Stress test (900 VUs) results and hardware metrics
+e90443b | 2026-11-29 | 23120319 | test(HW5): export full k6 CLI summary in Stress test script
+750a3ff | 2026-11-29 | 23120319 | chore(HW5): trim trailing idle rows from load_hardware_metrics.csv
+ba29925 | 2026-11-29 | 23120319 | test(HW5): add Load test results, hardware metrics, and same-frame evidence
+94713a5 | 2026-11-29 | 23120319 | test(HW5): add Load test results, hardware metrics, and same-frame evidence
+7d2ed1b | 2026-11-29 | 23120319 | docs(HW5): add k6 report metrics explanation and seed order to plan.md
+4102435 | 2026-11-29 | 23120319 | chore(HW5): ignore large k6 *_raw.json files in gitignore
+7ddf3be | 2026-11-29 | 23120319 | test(HW5): scale stress test up to 900 VUs after human review
+26e1fa2 | 2026-11-29 | 23120319 | docs(HW5): update plan with seed/monitor commands and add scenarios explanation
+4aaf81f | 2026-11-29 | 23120319 | chore(HW5): add PowerShell backend CPU and RAM monitor script
+c0e57fb | 2026-11-29 | 23120319 | chore(HW5): add user seeding script and expand users.csv to 1001 accounts
+0572715 | 2026-11-26 | 23120319 | test(HW5): add k6 endurance test plan (23120319_Endurance_20261125.js)
+3e174d9 | 2026-11-26 | 23120319 | test(HW5): add k6 spike test plan (23120319_Spike_20261125.js)
+6e0b91f | 2026-11-26 | 23120319 | test(HW5): add k6 stress test plan (23120319_Stress_20261125.js)
+7a55885 | 2026-11-26 | 23120319 | test(HW5): add k6 load test plan (23120319_Load_20261125.js)
+867eab2 | 2026-11-26 | 23120319 | chore(HW5): add k6 data-driven CSVs and HTML reporter bundle
+5b374d3 | 2026-11-26 | 23120319 | feat(HW5): add k6-performance-testing custom agent skill
+aa3b5e3 | 2026-11-26 | 23120319 | docs(HW5): add HW05 requirements, execution plan, and skill guide
+9f05567 | 2026-11-24 | 23120319 | chore: update .gitignore to hidden some unnecessary files
+49d21ee | 2026-11-15 | Truong Thanh Phat | Merge pull request #5 from tthphat/HW4
+75d6dd0 | 2026-11-15 | 23120319 | chore(HW4): add folder zip to submit for this hw
+1bc9424 | 2026-11-15 | 23120319 | chore(HW4): update skill
+e664e9e | 2026-11-15 | 23120319 | docs(HW4): add plan for HW4
+b524220 | 2026-11-15 | 23120319 | docs(HW4): update README.md and gitlog.txt
+1d519bc | 2026-11-15 | 23120319 | docs(HW4): add report for HW4
+fb7ba77 | 2026-11-15 | 23120319 | docs(HW4): add html report summary for all feature
+df3ce7e | 2026-11-15 | 23120319 | docs(HW4): add playwright report for fr-12
+3d627a7 | 2026-11-15 | 23120319 | docs(HW4-FR12): document BUG-AUTO-04 broken access control vulnerability with issue #118 evidence
+4ba3e02 | 2026-11-15 | 23120319 | fix(HW4-FR12): resolve strict mode ambiguity on orders tab navigation with exact text match
+c336471 | 2026-11-15 | 23120319 | feat(HW4-FR12): create access control automation spec from HW02 test cases
+29c8c47 | 2026-11-15 | 23120319 | docs(HW4): add playwright report for fr-01, fr-08
+5a2918f | 2026-11-15 | 23120319 | docs(HW4-FR08): document BUG-AUTO-03 cart not cleared defect with issue #117 evidence
+b70547f | 2026-11-15 | 23120319 | docs(HW4-FR08): document BUG-AUTO-02 editable total price vulnerability with issue #116 evidence
+e90ddf0 | 2026-11-15 | 23120319 | fix(HW4-FR08): refine coupon input check and fix cart removal assertion order
+293683f | 2026-11-15 | 23120319 | fix(HW4-FR08): isolate cart state via client navigation and handle async coupon calculation
+076010d | 2026-11-15 | 23120319 | test(HW4-FR08): create initial checkout automation spec from HW02 test cases
+3390126 | 2026-11-14 | 23120319 | test(HW4-FR01): add authorship banner reporter, update spec suite metadata, and record BUG-AUTO-01
+eb000d1 | 2026-11-14 | 23120319 | fix(HW4-FR01): resolve unassociated label timeout using adjacent input locators
+b327544 | 2026-11-14 | 23120319 | test(HW4-FR01): add multi-assertion patterns and stabilize multi-browser runs
+9bc1fe5 | 2026-11-14 | 23120319 | fix(HW4-FR01): replace brittle selectors and handle HTML5 native validation
+1bac66e | 2026-11-14 | 23120319 | feat(HW4): generate spec for fr-01
+486f280 | 2026-11-14 | 23120319 | docs(HW4): add requirement
+3f44684 | 2026-11-14 | 23120319 | featr(HW4): config playwright
+08c5298 | 2026-11-14 | 23120319 | feat(HW4): create agent skill for automation testing
+6fba7e3 | 2026-11-12 | Truong Thanh Phat | Merge pull request #4 from tthphat/HW3
+134574e | 2026-11-10 | 23120319 | docs(HW3): complete HW03 final submission package and reports
+2a5a290 | 2026-11-09 | 23120319 | docs(HW3): update git commit log with final submission commit
+3a31f7c | 2026-11-09 | 23120319 | docs(HW3): finalize GUI checklist, usability report, cross-platform matrix, AI appendices, and README
+adda3e9 | 2026-11-08 | 23120319 | docs(HW3): add comprehensive usability evaluation report with SUS analysis and recommendations
+b118b1b | 2026-11-08 | 23120319 | feat(HW3): document usability defects BUG-UX-01 to BUG-UX-03 with GitHub issue and video evidence
+56c67f5 | 2026-11-08 | 23120319 | feat(HW3): record SUS responses and observation notes for 7 participants
+0d4cabe | 2026-11-08 | 23120319 | docs(HW3): define Task 2 usability task scenario and SUS questionnaire
+ee74a72 | 2026-11-08 | 23120319 | chore(HW3): update evidence
+9a191f5 | 2026-11-08 | 23120319 | feat(HW3): add Task 3 cross-platform test report and watermarked evidence screenshots
+bdd3926 | 2026-11-08 | 23120319 | feat(HW3): configure cross-platform gui testing skill and watermark script
+892fe72 | 2026-11-08 | 23120319 | fix(HW3): refine CHK-MOB-01 loading text and clarify BUG-GUI-15 back arrow scope
+5aca4b1 | 2026-11-07 | 23120319 | feta(HW3): add gui bug 19 xss html injection search
+698eff7 | 2026-11-01 | 23120319 | docs(HW3): update test execution plan and skill explanation
+b90c7bb | 2026-11-01 | 23120319 | feat(HW3): finalize GUI checklist, export Excel and update defects summary
+7a6aa52 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-MOB-10
+b8b8530 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-MOB-09
+91fb442 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-MOB-08
+19c5358 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-MOB-07
+5887f24 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-MOB-06
+40687a3 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-MOB-04
+0d4128a | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-WEB-15
+1d1360e | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-WEB-10
+346f542 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-WEB-08
+ff73048 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-WEB-07
+6cbc7b7 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-ADM-20
+b31df4a | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-ADM-19
+b57dc16 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-ADM-18
+35283ca | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-ADM-13
+147d791 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-ADM-12
+152f8f9 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-ADM-11
+2584276 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issue for the test fail CHK-ADM-10
+888aeb3 | 2026-11-01 | 23120319 | feat(HW3): update pass checklist and create bug-issuse for the test fail CHK-ADM-08
+e2b815d | 2026-11-01 | 23120319 | feat(HW3): add checklist after human review
+5594460 | 2026-10-31 | 23120319 | docs(HW3): add explaination docs for agent skill
+ca4e89f | 2026-10-31 | 23120319 | feat(HW3): modify hardcode backend URL to use cloudflare tunnel to call corectly backend api url from mobile
+0112fb0 | 2026-10-31 | 23120319 | chore(HW3): add CLAUDE.md -rule for agent skill
+fcfe017 | 2026-10-31 | 23120319 | feat(HW3): add .agent - agent skill for antigravity IDE
+9aaba89 | 2026-10-31 | 23120319 | feat(HW3): add cross platform testing skill
+4816221 | 2026-10-31 | 23120319 | feat(HW3): create usuability evalution skill
+1edfdd5 | 2026-10-31 | 23120319 | feat(HW3): add gui checklist testing skill
+781c30c | 2026-10-31 | 23120319 | chore(HW3): add requirements for HW03
+2d32077 | 2026-10-21 | 23120319 | docs(HW2): update some documents
+21e8dcf | 2026-10-20 | 23120319 | docs(HW2): add Mandatory Appendix A AI audit and B AI Critique report
+ef89804 | 2026-10-20 | 23120319 | test(HW2): add Mobile UI test screenshots and link evidence to FR-20 bug reports
+be3c9db | 2026-10-20 | 23120319 | feat(HW2): FR-20 test execution, defect triage and AI gap analysis
+068ee22 | 2026-10-20 | 23120319 | feat(HW2): FR-20 BVA 3-value test cases and report
+1c52a20 | 2026-10-20 | 23120319 | feat(HW2): FR-20 Domain Testing equivalence classes and report
+c1ed89e | 2026-10-20 | 23120319 | test(HW2): add Web UI test screenshots and evidence report
+52e745e | 2026-10-20 | Truong Thanh Phat | Merge pull request #3 from tthphat/FR-12
+8dba23a | 2026-10-20 | 23120319 | chore(HW2): merge main into FR-12, consolidate reports and test suites
+75aa296 | 2026-10-19 | Truong Thanh Phat | Merge pull request #2 from tthphat/HW2
+f28f030 | 2026-10-19 | 23120319 | feat(HW2): complete FR-12 main report, test summary and readme update
+bf48bba | 2026-10-19 | 23120319 | feat(HW2): add FR-08 bug screenshots and sync execution logs
+6b91e05 | 2026-10-19 | 23120319 | feat(HW2): FR-12 test execution, defect triage and AI gap analysis
+f3f9823 | 2026-10-19 | 23120319 | feat(HW2): FR-08 finalize stage 6 and update main report
+4b67991 | 2026-10-19 | 23120319 | feat(HW2): FR-12 BVA 3-value test cases and report
+b31b8a1 | 2026-10-19 | 23120319 | feat(HW2): FR-08 bug reports and AI gap analysis stage 4-5
+f603064 | 2026-10-19 | 23120319 | feat(HW2): FR-12 domain testing stage 3-5 test cases and coverage
+b633646 | 2026-10-19 | 23120319 | feat(HW2): FR-08 test execution and triage stage 1-3
+4cba2f3 | 2026-10-19 | 23120319 | feat(HW2): FR-08 boundary value analysis stage 3-4
+4263bcc | 2026-10-19 | 23120319 | feat(HW2): FR-12 domain testing step 2 - equivalence classes
+922d161 | 2026-10-19 | 23120319 | feat(HW2): FR-08 boundary value analysis stage 1-2
+778abe9 | 2026-10-19 | 23120319 | feat(HW2): FR-08 domain testing test cases and report stage 3-5
+371cc18 | 2026-10-19 | 23120319 | feat(HW2): FR-08 equivalence partitioning stage 2
+5938278 | 2026-10-19 | 23120319 | feat(HW2): FR-08 domain testing stage 0 and 1
+411ccb9 | 2026-10-19 | 23120319 | eat(HW2): complete FR-03 test execution, main report and readme update
+667fc83 | 2026-10-19 | 23120319 | feat(HW2): FR-03 bug reports and AI gap analysis stage 4-5, evidence"
+4a75231 | 2026-10-19 | 23120319 | feat(HW2): add FR-03 test execution evidence log
+d4c13a1 | 2026-10-19 | 23120319 | feat(HW2): FR-03 test execution and failure triage stage 3
+8e875e7 | 2026-10-19 | 23120319 | feat(HW2): FR-03 BVA 3-value test cases and report
+9a2a208 | 2026-10-19 | 23120319 | feat(HW2): FR-03 domain testing stage 3-5 test cases and coverage
+53009f8 | 2026-10-19 | 23120319 | feat(HW2): FR-03 equivalence partitions stage 2
+3479294 | 2026-10-19 | 23120319 | feat(HW2): FR-03 domain testing stage 0-1 facts and variables
+850b0bc | 2026-10-19 | 23120319 | feat(HW2): FR-01 complete FR-01 section in main report
+80ade09 | 2026-10-18 | 23120319 | chore(HW2): add evidence for issues
+9baa118 | 2026-10-18 | 23120319 | chore(HW2): upgrade skills to v2 with cross-platform skew, unicode encoding, and zero-trust SUT
+a2d424d | 2026-10-18 | 23120319 | feat(HW2): FR-01 test execution, bug reports and AI gap analysis
+6658268 | 2026-10-18 | 23120319 | HW2-test(FR-01): BVA 3-value test cases and report
+ebbe721 | 2026-10-17 | Truong Thanh Phat | Merge pull request #1 from tthphat/HW1
+3b0a687 | 2026-10-17 | 23120319 | feat(HW2): test(FR-01) complete domain testing with 16 test cases and coverage matrix
+d454d95 | 2026-10-17 | 23120319 | feat(HW2): update stage 1 for domain testing, after upgrade skill
+926e780 | 2026-10-17 | 23120319 | chore(skills): upgrade domain-testing skill v2 - add Domain column to Stage 1 (gap found in FR-01)
+310cc96 | 2026-10-16 | 23120319 | chore(HW2): add gitignore
+66bc8e3 | 2026-10-16 | 23120319 | chore(HW2): add gitignore
+fdcc047 | 2026-10-16 | 23120319 | feat(HW2): add HW2 Stage 0-1 of domain testing
+1769119 | 2026-10-16 | 23120319 | feat(HW2): add HW2 requirement and plan report
+09d8044 | 2026-10-16 | 23120319 | feat(HW2): rewrite a shell script for running server on window os
+95b26a4 | 2026-10-11 | 23120319 | chore: add .gitignore for eshop/backend
+6110f0e | 2026-10-11 | 23120319 | chore: remove node_modules from git tracking
+f9ddf7c | 2026-10-11 | 23120319 | HW2: add eshop repo, skill for testing, documentation for reporting
+6aefdba | 2026-10-10 | 23120319 | HW2: add requirement for HW2
+9958fc4 | 2026-09-29 | 23120319 | HW1: create git log.txt, video list .txt
+8ea3953 | 2026-09-29 | 23120319 | HW1: rename device picture
+0a3633e | 2026-09-29 | 23120319 | HW1: add main report markdown version
+258d34a | 2026-09-29 | 23120319 | HW1: finish main report
+e02d3cb | 2026-09-29 | 23120319 | HW1: update AI-02, add markdown version
+ff272f8 | 2026-09-28 | 23120319 | HW1: [AI-03] update student information
+cffdeeb | 2026-09-28 | 23120319 | HW1: finish prompt_log
+7cec4f9 | 2026-09-28 | 23120319 | HW1: add AI-03 md version
+328de29 | 2026-09-28 | 23120319 | HW1: update sheet TestCases_Report: create table for sumerize result
+6b5a8aa | 2026-09-28 | 23120319 | HW1: finish [AI-05] - FIT@HCMUS - AI Privacy Checklist_Vn
+84cb79f | 2026-09-27 | 23120319 | HW1: finish [AI-03] - FIT@HCMUS - AI Disclosure Form_Vn
+a87e181 | 2026-09-27 | 23120319 | HW1: finish [AI-02] - FIT@HCMUS - AI Audit Report_Vn
+af28047 | 2026-09-27 | 23120319 | HW1: finish AI Critique, Mandatory Disclosure and Assessment & Self-Assessment in main report
+e9c741b | 2026-09-27 | 23120319 | HW1: create sheet for test case of physical product
+07f6f7a | 2026-09-27 | 23120319 | HW1: add AI log
+273e551 | 2026-09-27 | 23120319 | HW1: add AI log for generating QA,QC mindmap
+0d6fe82 | 2026-09-27 | 23120319 | HW1: update requirement 3: update actual result and verdcict column for test case table
+9f2e9dc | 2026-09-27 | 23120319 | HW1: update requirement 3: add unlisted evidence video for test case
+5d94c4e | 2026-09-27 | 23120319 | HW1: finish reuirement 3, design test case for physical product(fan)
+16ad4b0 | 2026-09-27 | 23120319 | HW1: add AI log for Requirement 3: design test case
+26416ce | 2026-09-26 | 23120319 | HW1: finish requirement 2 analysis 20 Software Defects 2022-2026 and add the first AI log
+27c217e | 2026-09-25 | 23120319 | HW1: finish requirement 1: 10 job QA, Qc and screenshot for evidence
+6112690 | 2026-09-25 | 23120319 | create a sample AI prompt log file
+d850dd0 | 2026-09-23 | Truong Thanh Phat | Initial commit
